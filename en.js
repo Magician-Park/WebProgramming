@@ -996,6 +996,7 @@ window.EN = {
 "아파트관리신문": "Apartment Management News",
 "AI·드론 외벽 진단 기술 무료로 체험한다": "Try AI and drone exterior wall diagnosis for free",
 "펜테크와 넥스비전랩이 에어레카 출범을 기념해 2027년 외벽 재도장·균열 보수를 계획 중인 전국 공동주택 50개 단지에 외벽 균열 무료 진단을 실시합니다. 선정 단지는 드론 촬영과 AI 분석으로 균열 위치와 상태를 3D 화면에서 확인할 수 있습니다.": "To celebrate the launch of AIREKA, PENTECH and NexVision Lab are offering free exterior crack diagnosis to 50 apartment complexes nationwide planning repainting or crack repair in 2027. Selected complexes can see crack locations and conditions on a 3D screen through drone imaging and AI analysis.",
+"고문순 기자 2026.08.11 17:19": "By Ko Moon-soon · 2026.08.11 17:19",
 "기사 원문 보기": "Read original article",
 "머니투데이": "Money Today",
 "펜테크·넥스비전랩, 건물 외벽 유지관리 플랫폼 '에어레카' 특허 3건 확보": "PENTECH and NexVision Lab secure 3 patents for exterior maintenance platform 'AIREKA'",
