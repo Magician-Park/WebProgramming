@@ -1,5 +1,11 @@
 // 영어 화면용 사전: 한국어 원문(공백 정리) → 영어.
 window.EN = {
+// 기사 탭 제목과 원문 출처 줄
+"펜테크, 코리아빌드위크 참가…\"데이터 기반 건물 유지관리 플랫폼 및 AI 서비스로 '도약'\" | 펜테크": "PENTECH at Korea Build Week… \"a leap with a data-driven building maintenance platform and AI services\" | PENTECH",
+"펜테크, AI 외벽 균열 진단 시스템 '에어레카' 선 봬 | 펜테크": "PENTECH debuts AI exterior crack diagnosis system 'AIREKA' | PENTECH",
+"펜테크, 22회 신성장 경영대상 매경미디어그룹 회장상 수상 | 펜테크": "PENTECH wins Maeil Business Media Group Chairman's Award at the 22nd New Growth Management Awards | PENTECH",
+"언론보도 | 펜테크": "Press | PENTECH",
+"(머니투데이, 2026.08.11)": "(Money Today, 2026.08.11)",
 "펜테크": "PENTECH",
 "펜테크 홈": "PENTECH Home",
 "주 메뉴": "Main menu",
