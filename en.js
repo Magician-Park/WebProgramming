@@ -18,7 +18,7 @@ window.EN = {
 "시공문의": "Inquiry",
 "ROOF GUARD 시방서": "ROOF GUARD Specification",
 "견적문의": "Request a Quote",
-"E-카달로그": "E-Catalog",
+"E-카탈로그": "E-Catalog",
 "자주묻는질문": "FAQ",
 "회사소개": "Company",
 "CEO 인사말": "CEO's Message",
