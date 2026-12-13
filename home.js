@@ -158,7 +158,7 @@ dialog.addEventListener('click', event => {
   const label = intro.querySelector('.kicker');
   const controls = document.querySelector('.slide-nav');
   const slides = [
-    ['hero-wall.jpg', label.textContent, title.innerHTML, description.textContent, link.firstChild.data, '#tech'],
+    ['', label.textContent, title.innerHTML, description.textContent, link.firstChild.data, '#tech'],
     ['hero-facade.jpg', 'AIREKA', '외벽의 작은 균열도<br>드론으로 찾습니다', '드론 촬영과 AI 분석으로 균열 위치와 길이를 확인하고 보수 범위를 정합니다.', '프로젝트 50 보기 ', '#project'],
     ['hero-floor.jpg', 'FLOOR SYSTEM', '사람과 차가 다니는<br>바닥을 더 안전하게', '주차장 바닥재부터 보행로 미끄럼 방지 포장까지, 현장에 맞는 공법을 확인하세요.', '바닥 공법 보기 ', '#floor']
   ];
@@ -166,7 +166,7 @@ dialog.addEventListener('click', event => {
   function move(step) {
     index = (index + step + slides.length) % slides.length;
     const [image, category, heading, copy, action, target] = slides[index];
-    document.querySelector('.city').style.backgroundImage = 'url(' + image + ')';
+    document.querySelector('.city').style.backgroundImage = image ? 'url(' + image + ')' : '';
     label.textContent = category;
     title.innerHTML = heading;
     description.textContent = copy;

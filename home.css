@@ -176,7 +176,7 @@ body:has(#apply[open]){overflow:hidden}
 /* 첫 화면과 시공 분야 바로가기 */
 .intro{position:relative;isolation:isolate;background:#101e39;color:white}
 .city,.city::after{position:absolute;inset:0}
-.city{z-index:-1;background:url(hero-wall.jpg) center 44%/cover}
+.city{z-index:-1;background:url("hero-wall.jpg?v=66") center 44%/cover}
 .city::after{content:"";background:linear-gradient(90deg,rgba(4,19,42,.86),rgba(6,24,48,.56) 42%,rgba(8,24,46,.08) 85%)}
 .intro-inner{position:relative;display:grid;align-items:center;min-height:clamp(560px,69svh,820px);padding-block:76px 128px}
 .kicker,.down,.fields small{font:700 13px Arial;letter-spacing:.16em}
