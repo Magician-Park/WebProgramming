@@ -16,7 +16,6 @@
 .info .press-card p{margin:10px 0 0;font-size:15px;line-height:1.65;color:#4a5b7c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .press-go{margin-top:auto;padding-top:14px;font-size:14px;font-weight:650;color:var(--brand);background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;width:fit-content;transition:background-size .25s}
 .press-card a:is(:hover,:focus-visible) .press-go{background-size:100% 2px}
-.press-more-wrap{display:flex;justify-content:center;margin-top:44px}
 @media(max-width:1000px){.press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.press-grid{grid-template-columns:1fr;gap:34px}}
 /* 기사 상세 */

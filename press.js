@@ -1,32 +1,26 @@
-// 언론보도: 매체 버튼으로 거르고, 12건씩 더 보여 준다.
+// 매체와 페이지를 주소에 남겨 기사에서 돌아와도 같은 목록을 보여 준다.
 (() => {
   const cards = [...document.querySelectorAll('.press-card')];
-  const buttons = document.querySelectorAll('.press-filters button');
-  const more = document.querySelector('.press-more');
+  const buttons = [...document.querySelectorAll('.press-filters button')];
   const count = document.querySelector('#press-count');
-  const step = 12;
-  let source = '전체';
-  let limit = step;
+  const group = button => button.dataset.source === '전체' ? 'all' : encodeURIComponent(button.dataset.source);
   function apply() {
+    const hash = location.hash.slice(1).split('/')[0];
+    const active = buttons.find(button => group(button) === hash) || buttons[0];
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+    const source = active.dataset.source;
     const match = cards.filter(card => source === '전체' || card.dataset.source === source);
     cards.forEach(card => { card.hidden = true; });
-    match.forEach((card, i) => { card.hidden = i >= limit; });
+    for (const card of paginate(match, group(active))) {
+      card.hidden = false;
+      const article = card.querySelector('a[href^="article.html"]');
+      if (article) article.setAttribute('href', 'article.html' + article.search + location.hash);
+    }
     count.textContent = match.length;
-    more.hidden = match.length <= limit;
   }
   for (const button of buttons) {
-    button.addEventListener('click', () => {
-      source = button.dataset.source;
-      limit = step;
-      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      apply();
-    });
+    button.onclick = () => { location.hash = group(button); };
   }
-  more.addEventListener('click', () => {
-    const first = cards.filter(card => card.hidden && (source === '전체' || card.dataset.source === source))[0];
-    limit += step;
-    apply();
-    first?.querySelector('a').focus({ preventScroll: true });
-  });
+  window.addEventListener('hashchange', apply);
   apply();
 })();

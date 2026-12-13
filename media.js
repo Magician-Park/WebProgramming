@@ -43,14 +43,14 @@
   }
   tabs.innerHTML = keys.map(key => `<a href="#${key}">${groups[key]}${gallery ? ' <small>'+filtered(key).length+'</small>' : ''}</a>`).join('');
   function render() {
-    const hash = location.hash.slice(1);
+    const hash = gallery ? location.hash.slice(1).split('/')[0] : location.hash.slice(1);
     const product = gallery ? null : topics.find(topic => anchors[topic[1]] === hash);
     const key = product ? product[0] : keys.includes(hash) ? hash : keys[0];
     Array.from(tabs.children).forEach(link => {
       if (link.hash === '#'+key) link.setAttribute('aria-current','true');
       else link.removeAttribute('aria-current');
     });
-    body.innerHTML = gallery ? grid(filtered(key)) : method(key);
+    body.innerHTML = gallery ? grid(paginate(filtered(key), key)) : method(key);
     bind(body);
     if (product) document.getElementById(hash).scrollIntoView();
   }

@@ -1,6 +1,7 @@
 // 언론보도 기사 상세: article.html?id=N 을 press-articles.js 데이터로 채움
 (() => {
   const id = new URLSearchParams(location.search).get('id');
+  document.querySelector('.art-back a').hash = location.hash;
   const a = (window.PRESS_ARTICLES || {})[id];
   const $ = (x) => document.getElementById(x);
   if (!a) { $('a-title').textContent = '기사를 찾을 수 없습니다.'; return; }

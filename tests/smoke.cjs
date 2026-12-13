@@ -34,6 +34,21 @@ async function check(page, name, width) {
   }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(overflow <= 1, label + ' horizontal overflow ' + overflow + 'px');
+  if (name === 'press' || name === 'videos') {
+    const nav = page.locator('.pagination');
+    const cards = page.locator(name === 'press' ? '.press-card:visible img' : '.film-card img');
+    const first = await cards.first().getAttribute('src');
+    assert.equal(await cards.count(), 9);
+    assert.ok(await nav.locator('.prev').isDisabled());
+    await nav.locator('.next').click();
+    await nav.locator('[aria-current="page"]').filter({hasText: /^2$/}).waitFor();
+    assert.notEqual(await cards.first().getAttribute('src'), first);
+    await nav.getByText('1', {exact:true}).click();
+    await nav.locator('.prev:disabled').waitFor();
+    assert.equal(await cards.first().getAttribute('src'), first);
+    await page.locator(name === 'press' ? 'button[data-source="MBN"]' : '.field-tabs [href="#company"]').click();
+    await nav.waitFor({state:'hidden'});
+  }
 }
 
 async function run() {

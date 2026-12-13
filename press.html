@@ -8,9 +8,11 @@
 <link rel="apple-touch-icon" href="favicon.png?v=1">
 <link rel="stylesheet" href="style.css?v=68">
 <link rel="stylesheet" href="info.css?v=64">
-<link rel="stylesheet" href="press.css?v=64">
+<link rel="stylesheet" href="press.css?v=70">
+<link rel="stylesheet" href="pagination.css?v=70">
 <script defer src="shared.js?v=67"></script>
-<script defer src="press.js?v=64"></script>
+<script defer src="pagination.js?v=70"></script>
+<script defer src="press.js?v=70"></script>
 </head>
 <body><header></header>
 <main class="info press">
@@ -18,7 +20,7 @@
 <section class="wrap press-list" aria-labelledby="press-title">
 <div class="press-head"><h2 id="press-title">공식 보도를 통해 만나는 펜테크의 소식</h2><p class="press-count" aria-live="polite"><b id="press-count">35</b>건</p></div>
 <div class="filters press-filters" role="group" aria-label="매체 선택"><button type="button" data-source="전체" aria-pressed="true">전체 <small>35</small></button><button type="button" data-source="아파트관리신문" aria-pressed="false">아파트관리신문 <small>12</small></button><button type="button" data-source="한국아파트신문" aria-pressed="false">한국아파트신문 <small>9</small></button><button type="button" data-source="머니투데이" aria-pressed="false">머니투데이 <small>6</small></button><button type="button" data-source="한국기독공보" aria-pressed="false">한국기독공보 <small>2</small></button><button type="button" data-source="MBN" aria-pressed="false">MBN <small>2</small></button><button type="button" data-source="국토일보" aria-pressed="false">국토일보 <small>1</small></button><button type="button" data-source="디스커버리뉴스" aria-pressed="false">디스커버리뉴스 <small>1</small></button><button type="button" data-source="아유경제" aria-pressed="false">아유경제 <small>1</small></button><button type="button" data-source="보도자료" aria-pressed="false">보도자료 <small>1</small></button></div>
-<div class="press-grid">
+<div class="press-grid" tabindex="-1">
 <article class="press-card" data-source="아파트관리신문"><a href="https://www.aptn.co.kr/news/articleView.html?idxno=113416" target="_blank" rel="noopener"><img src="img/press/439.webp" width="640" height="384" loading="lazy" alt=""><div class="press-meta"><span>아파트관리신문</span><time datetime="2026-12-02">2026.12.02</time></div><h3>AI·드론 외벽 진단 기술 무료로 체험한다</h3><p>펜테크와 넥스비전랩이 에어레카 출범을 기념해 2027년 외벽 재도장·균열 보수를 계획 중인 전국 공동주택 50개 단지에 외벽 균열 무료 진단을 실시합니다. 선정 단지는 드론 촬영과 AI 분석으로 균열 위치와 상태를 3D 화면에서 확인할 수 있습니다.</p><span class="press-go">기사 원문 보기</span></a></article>
 <article class="press-card" data-source="머니투데이"><a href="https://v.daum.net/v/20261202170933896" target="_blank" rel="noopener"><img src="img/press/438.webp" width="640" height="384" loading="lazy" alt=""><div class="press-meta"><span>머니투데이</span><time datetime="2026-12-02">2026.12.02</time></div><h3>펜테크·넥스비전랩, 건물 외벽 유지관리 플랫폼 &#x27;에어레카&#x27; 특허 3건 확보</h3><p>펜테크와 넥스비전랩이 공동 개발한 AI 외벽 유지관리 플랫폼 &#x27;에어레카&#x27;의 핵심 기술 특허 3건 등록을 마쳤습니다. 양사는 2027년 재도장·보수 공사를 앞둔 전국 공동주택 50개 단지를 선정해 진단을 지원하는 &#x27;2027 에어레카 50 프로젝트&#x27;를 추진합니다.</p><span class="press-go">기사 원문 보기</span></a></article>
 <article class="press-card" data-source="한국아파트신문"><a href="https://www.hapt.co.kr/news/articleView.html?idxno=170086" target="_blank" rel="noopener"><img src="img/press/437.webp" width="640" height="384" loading="lazy" alt=""><div class="press-meta"><span>한국아파트신문</span><time datetime="2026-11-25">2026.11.25</time></div><h3>펜테크, AI 외벽 유지관리 플랫폼 에어레카 3.0 출범</h3><p>펜테크가 11월 19일 몬드리안 서울 이태원에서 출범식을 열고 균열 진단부터 보수 과정, 시공 결과까지 확인할 수 있는 &#x27;에어레카 3.0&#x27;을 선보였습니다. 3D 화면에서 입주민이 자기 집 위치의 외벽 상태를 직접 확인할 수 있는 것이 이번 버전의 핵심입니다.</p><span class="press-go">기사 원문 보기</span></a></article>
@@ -55,6 +57,6 @@
 <article class="press-card" data-source="한국아파트신문"><a href="https://www.hapt.co.kr/news/articleView.html?idxno=166779" target="_blank" rel="noopener"><img src="img/press/421.webp" width="640" height="384" loading="lazy" alt=""><div class="press-meta"><span>한국아파트신문</span><time datetime="2025-11-10">2025.11.10</time></div><h3>펜테크 &quot;지하주차장 바닥재 &#x27;펜터가드&#x27; 핵심기술 특허 획득&quot;</h3><p>펜테크가 지하주차장 바닥 포장재 &#x27;펜터가드&#x27;의 핵심 기술 특허를 획득했습니다. 천연 성분 기반 경화제로 냄새 민원을 줄였으며, 이로써 루프가드·월터가드·로드가드와 함께 4대 가드 시리즈가 완성됐습니다.</p><span class="press-go">기사 원문 보기</span></a></article>
 <article class="press-card" data-source="아파트관리신문"><a href="https://www.aptn.co.kr/news/articleView.html?idxno=110194" target="_blank" rel="noopener"><img src="img/press/420.webp" width="640" height="384" loading="lazy" alt=""><div class="press-meta"><span>아파트관리신문</span><time datetime="2025-09-25">2025.09.25</time></div><h3>펜테크, 베트남 업체와 MOU…동남아 진출 신호탄</h3><p>펜테크가 베트남 하이펙 글로벌(HI-PEC)과 업무협약을 맺고 루프가드·월터가드 등 방수 솔루션을 베트남 건설 현장에 공급합니다. 기술 자문과 시공 노하우까지 지원하는 협력 체계를 갖춥니다.</p><span class="press-go">기사 원문 보기</span></a></article>
 </div>
-<div class="press-more-wrap"><button type="button" class="ghost press-more" hidden>기사 더 보기</button></div>
+<nav class="pagination" hidden></nav>
 </section>
 </main><footer></footer></body></html>
