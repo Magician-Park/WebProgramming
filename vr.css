@@ -1,0 +1,15 @@
+/* 회사VR: 큰 항공 사진 가운데에 둥근 버튼 */
+.info .vr-wrap{border:0}
+.vr-eyebrow{margin:0 0 10px!important;font:700 13px Arial!important;letter-spacing:.14em;color:var(--brand)!important}
+.info .vr-wrap h2{font-size:clamp(26px,2.8vw,40px);line-height:1.35}
+.vr-photo{position:relative;margin:clamp(30px,4vw,48px) 0 0;border-radius:18px;overflow:hidden}
+.vr-photo img{display:block;width:100%;height:auto;transition:transform .6s}
+.vr-photo:hover img{transform:scale(1.03)}
+.info section .vr-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:12px 12px 12px 24px;border-radius:99px;background:white;color:var(--navy);font-weight:700;white-space:nowrap;box-shadow:0 10px 30px #0003;transition:box-shadow .25s,transform .25s}
+.info section .vr-btn:is(:hover,:focus-visible){text-decoration:none;transform:translate(-50%,-50%) scale(1.05);box-shadow:0 14px 40px #0005}
+.vr-plus{position:relative;width:32px;height:32px;border-radius:50%;background:#2f6fdc;transition:transform .3s}
+.vr-plus:before,.vr-plus:after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:white}
+.vr-plus:after{transform:rotate(90deg)}
+.vr-btn:is(:hover,:focus-visible) .vr-plus{transform:rotate(90deg)}
+.info .vr-note{margin:18px 0 0;font-size:15px}
+@media(prefers-reduced-motion:reduce){.vr-photo img,.vr-btn,.vr-plus{transition:none}}

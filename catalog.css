@@ -1,0 +1,12 @@
+/* E-카달로그: 자료 목록 표 */
+.cat-eyebrow{margin:0 0 10px!important;font:700 13px Arial!important;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)!important}
+.info .cat-wrap h2 em{font-style:normal;color:var(--brand)}
+.cat-table{width:100%;margin-top:36px;border-collapse:collapse;border-top:2px solid var(--navy);text-align:center}
+.cat-no{width:16%}.cat-file{width:18%}
+.cat-table th,.cat-down{white-space:nowrap}
+.cat-table th{padding:16px 10px;border-bottom:1px solid #d7dde5;font-weight:700}
+.cat-table td{padding:22px 10px;border-bottom:1px solid #e6eaef}
+.cat-table .cat-title{text-align:left;font-weight:600}
+.info section .cat-down{display:inline-block;padding:8px 18px;border:1px solid #c9d4d9;border-radius:99px;color:var(--navy);background:none;transition:background .2s,color .2s}
+.info section .cat-down:is(:hover,:focus-visible){background:var(--navy);color:white;text-decoration:none}
+@media(max-width:650px){.cat-no{width:16%}.cat-file{width:30%}.cat-table :is(th,td){padding-inline:6px}.info section .cat-down{padding:8px 12px}}

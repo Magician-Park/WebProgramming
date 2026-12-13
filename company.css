@@ -1,0 +1,37 @@
+/* 회사소개: 공식 사이트 구성 — 사진 왼쪽·글 오른쪽, 솔루션은 회색 바탕 */
+.co-section{border-bottom:0!important}
+.co-eyebrow{margin:0 0 10px!important;font:700 13px Arial!important;letter-spacing:.14em;color:var(--brand)!important}
+.co-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,64px)}
+.co-row>img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:20px;transition:transform .35s}
+.co-row:hover>img{transform:translateY(-4px)}
+.co-flip>img{order:2}
+.co-row h3{margin:0!important;font-size:clamp(22px,2vw,28px)!important;color:var(--brand)}
+.co-row h3 span{font-weight:700}
+.co-row p{margin:14px 0 0}
+.co-row b{color:var(--brand)}
+.co-intro p,.co-row .co-big~p{padding-top:14px;border-top:1px solid #e1e6ec}
+.co-intro h3+p,.co-row .co-big+p{border-top:0;padding-top:0}
+.co-row .co-big{color:var(--navy);line-height:1.4}
+.co-big em{font-style:normal;color:var(--brand)}
+.co-tag{margin:10px 0 0!important;font-weight:650;color:var(--navy)!important}
+.co-more{display:inline-block;margin-top:22px;padding:10px 20px;border:1px solid #c9d4d9;border-radius:99px;background:white;font-size:15px;color:var(--navy)!important;transition:border-color .2s,background .2s,color .2s}
+.co-more:is(:hover,:focus-visible){border-color:var(--brand);background:var(--brand);color:white!important;text-decoration:none!important}
+.co-solution{padding:clamp(60px,8vw,110px) 0;background:#f7f8fa}
+.co-blue{margin:0 0 8px!important;font-size:clamp(18px,1.6vw,22px);font-weight:700;color:var(--brand)!important}
+.co-solution h2{margin:0}
+.co-solution .co-lead{max-width:none;margin:16px 0 0}
+.co-solution .co-row{margin-top:clamp(36px,4.5vw,56px)}
+.co-note{margin:clamp(48px,6vw,72px) 0 0!important;padding-top:28px;border-top:1px solid #dfe4ea}
+@media(max-width:800px){
+ .co-row{grid-template-columns:1fr}
+ .co-flip>img{order:0}
+ .co-lead br{display:none}
+}
+@media(prefers-reduced-motion:reduce){.co-row>img{transition:none}}
+/* 회사소개 글씨: 펜테크 색(제목·강조 #1747a6, 본문은 같은 계열의 차분한 남색) */
+.info.company{color:var(--navy)}
+.info.company h2,.co-row h3 span{color:var(--brand)}
+.info.company .co-row p,.info.company .co-lead,.info.company .co-note{color:#3a4a6b}
+.info.company .co-row p b{display:inline;min-width:0;color:var(--brand)}
+.info.company .co-tag{color:var(--navy)!important}
+.co-logo{display:block;width:auto;height:46px;margin-bottom:14px}

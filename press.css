@@ -1,0 +1,35 @@
+/* 언론보도 */
+.cover-sub{margin:-14px 0 0;color:#d7e3ea;font-size:clamp(15px,1.3vw,19px)}
+.press-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.info .press-count{margin:0;color:#4a5b7c}
+.info .press-count b{min-width:0;margin-right:2px;color:var(--brand);font-size:22px}
+.press-filters small{margin-left:4px;font:12px Arial;opacity:.75}
+.press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;margin-top:10px}
+.press-card[hidden]{display:none}
+.info .press-card a{display:flex;flex-direction:column;height:100%;color:var(--navy);background:none!important}
+.press-card img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:10px;background:#eef3f4;transition:transform .25s,box-shadow .25s}
+.press-card a:is(:hover,:focus-visible) img{transform:translateY(-4px);box-shadow:0 14px 28px #10203a26}
+.press-meta{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-size:14px}
+.press-meta span{color:var(--brand);font-weight:700}
+.press-meta time{color:#6b7a99;font:14px Arial}
+.info .press-card h3{margin:8px 0 0;font-size:19px;line-height:1.45;letter-spacing:-.04em}
+.info .press-card p{margin:10px 0 0;font-size:15px;line-height:1.65;color:#4a5b7c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.press-go{margin-top:auto;padding-top:14px;font-size:14px;font-weight:650;color:var(--brand);background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;width:fit-content;transition:background-size .25s}
+.press-card a:is(:hover,:focus-visible) .press-go{background-size:100% 2px}
+.press-more-wrap{display:flex;justify-content:center;margin-top:44px}
+@media(max-width:1000px){.press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.press-grid{grid-template-columns:1fr;gap:34px}}
+/* 기사 상세 */
+.art{max-width:860px;padding-block:70px 110px}
+.art-meta{display:flex;gap:14px;align-items:baseline;color:var(--brand);font-weight:700}
+.art-meta time{color:#6b7a99;font-weight:500}
+.info .art h2{margin:12px 0 0;padding-bottom:28px;border-bottom:1px solid #dfe5ef;font-size:clamp(24px,2.4vw,36px);line-height:1.4}
+.art-body{padding-top:36px;font-size:17px}
+.info .art-body p{margin:0 0 18px;color:#3a4a6b;line-height:1.9}
+.info .art-body h3{margin:0 0 26px;padding-left:12px;border-left:3px solid var(--brand);font-size:20px;line-height:1.5;color:var(--navy)}
+.info .art-body :is(b,strong){display:inline;min-width:0;color:var(--navy)}
+.art-body img{display:block;max-width:100%;height:auto;margin:10px auto;border-radius:8px}
+.art-body figure{margin:26px 0}
+.art-body figcaption{margin-top:8px;font-size:14px;line-height:1.6;color:#6b7a99}
+.art-back{display:flex;justify-content:center;margin-top:40px;padding-top:36px;border-top:1px solid #dfe5ef}
+@media (max-width:760px){.art{padding-block:44px 70px}.art-body{font-size:16px}}

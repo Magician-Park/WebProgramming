@@ -1,183 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Magician-Park의 수상·교육·자격증·활동 실적, 수강 과목과 웹프로그래밍 학습 정리·예시를 담은 개인 이력서입니다.">
-  <title>Magician-Park | 개인 이력서</title>
-  <link rel="stylesheet" href="style.css?v=c97b298be774">
-  <script src="page-loader.js" defer></script>
-  <script src="certificate-dialog.js" defer></script>
-  <script src="achievement-filter.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>펜테크</title>
+<link rel="icon" type="image/png" href="favicon.png?v=1">
+<link rel="apple-touch-icon" href="favicon.png?v=1">
+<meta name="description" content="지붕 누수, 외벽 균열, 주차장 바닥. 루프가드·월터가드·펜터가드 특허 공법으로 시공합니다. 상담 1599-7041">
+<link rel="stylesheet" href="style.css?v=64">
+<link rel="stylesheet" href="media.css?v=64">
+<link rel="stylesheet" href="info.css?v=64">
+<link rel="stylesheet" href="home.css?v=64">
+<script defer src="shared.js?v=65"></script>
+<script defer src="cases.js?v=65"></script>
+<script defer src="info.js?v=65"></script>
+<script defer src="home.js?v=65"></script>
 </head>
-<body id="top" class="resume-page">
-  <div class="page-loader" data-page-loader role="status" aria-live="polite" aria-atomic="true" hidden>
-    <div class="page-loader-content"><span class="page-loader-spinner" aria-hidden="true"></span><p class="page-loader-brand">PERSONAL RESUME / 2026</p><p class="page-loader-label">Loading...</p></div>
-  </div>
+<body>
+<header></header>
+<main>
 
-  <a class="skip-link" href="#main">본문 바로가기</a>
-  <div class="draft-note"><span class="draft-mark">학습 기록</span> 1~3·5~7주차는 강의·실습 기록, 4주차는 추석연휴, 8주차는 중간고사입니다. 수상·교육·자격증·활동 실적과 수강 목록은 제공된 사실을 반영했습니다.</div>
-  <header class="hero wrap">
-    <div class="hero-top">
-      <span class="eyebrow">PERSONAL RESUME / 2026</span>
-      <nav class="section-nav" aria-label="이력서 영역"><a href="#achievements">01 / EXPERIENCE</a><a href="#courses">02 / LEARNING</a><a href="#weekly">03 / WEB PROGRAMMING</a></nav>
-    </div>
-    <div class="hero-body">
-      <div class="hero-copy">
-        <p class="kicker">배우고, 만들고, 기록합니다.</p>
-        <h1>Magician-Park<span class="accent">.</span></h1>
-        <p class="affiliation">상명대학교 소프트웨어학과 3학년</p>
-        <p class="introduction">웹과 AI 기술을 활용해 더 편리한 세상을 만드는 방법을 배우고 있습니다.</p>
-        <p class="interest-tags">학습 관심 <span>AI</span><span>Data Science</span><span>App development</span></p>
-      </div>
-      <div class="hero-visual">
-        <a class="hero-github-link" href="https://github.com/Magician-Park" aria-label="Magician-Park의 GitHub 프로필 보기" title="GitHub 프로필 보기">
-          <img class="hero-illustration" src="images/developer-coding.png" alt="" width="1254" height="1254" decoding="async">
-          <span class="hero-github-logo" aria-hidden="true"><svg class="github-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></span><span class="hero-github-label" aria-hidden="true">GitHub</span>
-        </a>
-      </div>
-    </div>
-  </header>
-  <main id="main" class="wrap">
-    <section id="achievements" class="resume-section" aria-labelledby="achievements-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / EXPERIENCE</p><h2 id="achievements-title">쌓아온 경험</h2></div><p class="section-description">작은 시도부터, 하나씩.</p></div>
-      <p class="pending-note">실적 11건 · 수상 6건 · 교육 1건 · 자격 3건 · 활동 1건 · 고등학교 활동 5건 포함</p>
-      <div class="achievement-filters" role="group" aria-label="실적 분류 필터" data-achievement-filters data-filter-index="0" hidden>
-        <button class="achievement-filter-button" type="button" data-achievement-filter="all" aria-pressed="true" aria-controls="achievements-table">전체 <span class="achievement-filter-count" data-filter-count>11</span><span class="sr-only">건</span></button>
-        <button class="achievement-filter-button" type="button" data-achievement-filter="교육" aria-pressed="false" aria-controls="achievements-table">교육 <span class="achievement-filter-count" data-filter-count>1</span><span class="sr-only">건</span></button>
-        <button class="achievement-filter-button" type="button" data-achievement-filter="자격" aria-pressed="false" aria-controls="achievements-table">자격 <span class="achievement-filter-count" data-filter-count>3</span><span class="sr-only">건</span></button>
-        <button class="achievement-filter-button" type="button" data-achievement-filter="수상" aria-pressed="false" aria-controls="achievements-table">수상 <span class="achievement-filter-count" data-filter-count>6</span><span class="sr-only">건</span></button>
-        <button class="achievement-filter-button" type="button" data-achievement-filter="활동" aria-pressed="false" aria-controls="achievements-table">활동 <span class="achievement-filter-count" data-filter-count>1</span><span class="sr-only">건</span></button>
-      </div>
-      <p class="achievement-filter-result" data-achievement-status role="status" aria-live="polite" aria-atomic="true">전체 11건 표시 중 · 최신순</p>
-      <div class="table-scroll achievement-table-scroll" tabindex="0" role="region" aria-label="실적 표, 작은 화면에서 좌우로 스크롤 가능">
-        <table id="achievements-table" data-achievements-table>
-          <caption class="sr-only">최신순으로 정렬한 실적 11건의 시기, 분류, 내용, 본인 역할. 사진 아이콘으로 관련 자료를 확인할 수 있음.</caption>
-          <thead><tr><th scope="col">시기</th><th scope="col">분류</th><th scope="col">내용</th><th scope="col">본인 역할</th></tr></thead>
-          <tbody>
-            <tr data-achievement-category="교육"><td><time class="category" datetime="2026-07">2026.07</time></td><td><span class="category">교육</span></td><td><span class="achievement-title"><strong><a href="https://magician-park.github.io/Claude_AI_APP/app-demo.html">중소벤처기업진흥공단 AX 교육 프로그램</a></strong><a class="category photo-link certificate-trigger" href="images/ax-training.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="ax-training-dialog" aria-label="중소벤처기업진흥공단 AX 교육 프로그램 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a><a class="category demo-link" href="https://magician-park.github.io/Claude_AI_APP/app-demo.html" aria-label="AX 교육 프로그램 팜카고 앱 데모 열기" title="팜카고 앱 데모 보기"><svg class="demo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v12H8M4 14v1a2 2 0 0 0 2 2"/><path d="M15 8h3l4 4v5h-2m-5 0h1M18 8v4h4M2 8h7M1 11h7M3 14h4"/><circle cx="8" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></a></span><span class="row-note">대학교 3학년 · <time datetime="2026-07-14">2026.07.14</time> ~ <time datetime="2026-07-16">2026.07.16</time></span></td><td>AI-Assisted App Development</td></tr>
-            <tr data-achievement-category="자격"><td><time class="category" datetime="2026-04">2026.04</time></td><td><span class="category">자격</span></td><td><span class="achievement-title"><strong>버스운전자격증 취득</strong><a class="category photo-link certificate-trigger" href="images/bus-driver-certificate-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="bus-certificate-dialog" aria-label="버스운전자격증 취득 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">대학교 3학년 · 2026.04.07</span></td><td>모든 버스 운전 가능</td></tr>
-            <tr data-achievement-category="자격"><td><time class="category" datetime="2026-02">2026.02</time></td><td><span class="category">자격</span></td><td><span class="achievement-title"><strong>1종 대형면허 갱신</strong><a class="category photo-link certificate-trigger" href="images/driving-history-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="large-license-dialog" aria-label="1종 대형면허 갱신 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">대학교 3학년 · 2026.02.11</span></td><td>기존 군 운전면허증(대형)취득 및 군 운전경력 인정으로 인한 1종 대형면허 갱신</td></tr>
-            <tr data-achievement-category="활동"><td><time class="category" datetime="2025-10">2025.10</time></td><td><span class="category">활동</span></td><td><span class="achievement-title"><strong>2025 APEC 경호경비작전</strong><a class="category photo-link certificate-trigger" href="images/apec-security-operation.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="apec-security-dialog" aria-label="2025 APEC 경호경비작전 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">24살 · <time datetime="2025-10-25">2025.10.25</time> ~ <time datetime="2025-11-02">2025.11.02</time></span></td><td>대한민국 국가원수 및 각국 행정수반 등 주요 요인(要人) 경호 작전</td></tr>
-            <tr data-achievement-category="수상"><td><time class="category" datetime="2022-09">2022.09</time></td><td><span class="category">수상</span></td><td><span class="achievement-title"><strong>오픈소스 소프트웨어(OSS) 활용 해커톤</strong><a class="category photo-link certificate-trigger" href="images/oss-training-camp.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="oss-award-dialog" aria-label="오픈소스 소프트웨어(OSS) 활용 해커톤 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a><a class="category repository-link" href="https://github.com/Magician-Park/OSS_teamK-T" aria-label="오픈소스 소프트웨어(OSS) 활용 해커톤 GitHub 저장소 열기" title="GitHub 저장소"><svg class="github-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></span><span class="row-note">대학교 2학년 · 2022.09.22</span></td><td>ROS 1 (<strong>rospy</strong>) Coding</td></tr>
-            <tr data-achievement-category="자격"><td><time class="category" datetime="2021-07">2021.07</time></td><td><span class="category">자격</span></td><td><span class="achievement-title"><strong>1종 보통면허 취득</strong><a class="category photo-link certificate-trigger" href="images/driving-history-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="standard-license-dialog" aria-label="1종 보통면허 취득 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">대학교 1학년 · 2021.07.30</span></td><td>1종 보통면허 최초 취득</td></tr>
-            <tr data-achievement-category="수상"><td><time class="category" datetime="2020-08">2020.08</time></td><td><span class="category">수상</span></td><td><span class="achievement-title"><strong>통계 활용 발표회</strong><a class="category photo-link certificate-trigger" href="images/awards-history-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="award-statistics-dialog" aria-label="통계 활용 발표회 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">고등학교 3학년 · 2020.08.31</span></td><td>Data preprocessing &amp; visualization</td></tr>
-            <tr data-achievement-category="수상"><td><time class="category" datetime="2019-11">2019.11</time></td><td><span class="category">수상</span></td><td><span class="achievement-title"><strong>2학년 UCC 공모전</strong><a class="category photo-link certificate-trigger" href="images/awards-history-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="award-ucc-year2-dialog" aria-label="2학년 UCC 공모전 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">고등학교 2학년 · 2019.11.26</span></td><td>Video Production and Editing</td></tr>
-            <tr data-achievement-category="수상"><td><time class="category" datetime="2019-11">2019.11</time></td><td><span class="category">수상</span></td><td><span class="achievement-title"><strong>창의적체험활동 동아리 발표회</strong><a class="category photo-link certificate-trigger" href="images/awards-history-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="award-club-dialog" aria-label="창의적체험활동 동아리 발표회 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">고등학교 2학년 · 2019.11.07</span></td><td>Arduino programming in C++</td></tr>
-            <tr data-achievement-category="수상"><td><time class="category" datetime="2019-06">2019.06</time></td><td><span class="category">수상</span></td><td><span class="achievement-title"><strong>소논문대회(자연과학기타분야)</strong><a class="category photo-link certificate-trigger" href="images/awards-history-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="award-paper-dialog" aria-label="소논문대회(자연과학기타분야) 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">고등학교 2학년 · 2019.06.24</span></td><td>Hypothesis testing</td></tr>
-            <tr data-achievement-category="수상"><td><time class="category" datetime="2018-12">2018.12</time></td><td><span class="category">수상</span></td><td><span class="achievement-title"><strong>1학년 UCC 공모전</strong><a class="category photo-link certificate-trigger" href="images/awards-history-redacted.png" data-certificate-trigger aria-haspopup="dialog" aria-controls="award-ucc-year1-dialog" aria-label="1학년 UCC 공모전 사진 보기" title="사진 보기"><svg class="photo-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><circle cx="5" cy="6" r="1.25"/><path d="m2 12 4-4 3 3 2-2 3 3"/></svg></a></span><span class="row-note">고등학교 1학년 · 2018.12.03</span></td><td>Video Production and Editing</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <section id="courses" class="resume-section" aria-labelledby="courses-title">
-      <div class="section-heading"><div><p class="eyebrow">02 / LEARNING</p><h2 id="courses-title">이번 학기의 배움</h2></div></div>
-      <div class="learning-layout">
-        <aside class="semester-panel" aria-labelledby="semester-title">
-          <h3 id="semester-title" class="sr-only">이번 학기 수강 요약</h3>
-          <div><p class="semester-year">2026 ACADEMIC YEAR</p><p class="semester-term">2학기</p><p class="semester-summary">6개 과목을 배우고 있습니다.</p></div>
-          <dl class="semester-stats"><div><dt>전공선택</dt><dd>4<span>과목</span></dd></div><div><dt>전공심화</dt><dd>2<span>과목</span></dd></div></dl>
-        </aside>
-        <ul class="course-list" aria-label="이번 학기 수강 과목 6개">
-          <li><a class="course-card course-card-linked" href="#weekly"><div class="course-meta"><span class="course-code">01</span><span class="course-type">전공선택</span></div><h3 class="course-name">웹프로그래밍 및 AI에이전트 활용(PBL)</h3><span class="course-detail">HBJW0008<span class="course-action">학습 기록 보기 <span class="course-arrow" aria-hidden="true">↓</span></span></span></a></li>
-          <li><article class="course-card"><div class="course-meta"><span class="course-code">02</span><span class="course-type">전공선택</span></div><h3 class="course-name">알고리즘(PBL)</h3><span class="course-detail">HBJO2179</span></article></li>
-          <li><article class="course-card"><div class="course-meta"><span class="course-code">03</span><span class="course-type">전공심화</span></div><h3 class="course-name">심층학습(PBL)</h3><span class="course-detail">HBJO2235</span></article></li>
-          <li><article class="course-card"><div class="course-meta"><span class="course-code">04</span><span class="course-type">전공심화</span></div><h3 class="course-name">지능형소프트웨어(PBL)</h3><span class="course-detail">HBJO2207</span></article></li>
-          <li><article class="course-card"><div class="course-meta"><span class="course-code">05</span><span class="course-type">전공선택</span></div><h3 class="course-name">데이터베이스</h3><span class="course-detail">HBJO2184</span></article></li>
-          <li><article class="course-card"><div class="course-meta"><span class="course-code">06</span><span class="course-type">전공선택</span></div><h3 class="course-name">취업과창업(공과대학)</h3><span class="course-detail">HBCD0005</span></article></li>
-        </ul>
-      </div>
-    </section>
-    <section id="weekly" class="resume-section" aria-labelledby="weekly-title">
-      <div class="section-heading"><div><p class="eyebrow">03 / WEB PROGRAMMING</p><h2 id="weekly-title">매주 만드는 기록</h2></div></div>
-      <p class="pending-note">1~2주차는 강의자료 정리, 3주차는 Lec03 2~19쪽과 뉴스·웹툰의 문서 내 이동 실습 기록이며, 4주차는 추석연휴, 5주차는 CSS 기초와 Git·GitHub 작업 과정이며, 6주차는 HTML 목록·표·문서 구조와 CSS 박스 모델·레이아웃·360도 회전 학습 기록이며, 7주차는 입력 폼 실험과 복습 기록, 8주차는 중간고사입니다. 주차를 열고 ‘문서 수정’으로 내용을 편집할 수 있습니다. 제출 전 본인의 완료 주차와 실습 URL로 교체하세요.</p>
-      <div class="week-legend"><span><i class="legend-dot completed-dot" aria-hidden="true"></i>학습 정리·실습·예시</span><span><i class="legend-dot planned-dot" aria-hidden="true"></i>기입 예정·휴강·시험</span></div>
-      <div class="weekly-mindmap">
-        <input class="week-motion-toggle" id="week-motion-pause" type="checkbox" aria-controls="week-mindmap-stage">
-        <label class="week-motion-label" for="week-motion-pause">움직임 멈추기</label>
-        <p class="week-map-help">떠다니는 배움의 조각을 골라 학습 기록을 열어 보세요. 마우스를 올리거나 키보드로 선택하면 움직임이 멈춥니다.</p>
-        <div class="week-map-stage" id="week-mindmap-stage">
-          <svg class="week-map-lines" fill="none" stroke="currentColor" stroke-width="1.4" pointer-events="none" viewBox="0 0 1000 880" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M500 440 Q408.8 192.9 120 96.8"/><path d="M500 440 Q464.0 180.2 350 79.2"/><path d="M500 440 Q536.0 180.2 650 79.2"/><path d="M500 440 Q591.2 199.2 880 105.6"/><path d="M500 440 Q404.0 332.3 100 290.4"/><path d="M500 440 Q459.2 319.6 330 272.8"/><path d="M500 440 Q540.8 319.6 670 272.8"/><path d="M500 440 Q596.0 338.6 900 299.2"/><path d="M500 440 Q404.0 490.7 100 510.4"/><path d="M500 440 Q452.0 535.0 300 572.0"/><path d="M500 440 Q552.8 449.5 720 453.2"/><path d="M500 440 Q596.0 560.4 900 607.2"/><path d="M500 440 Q418.4 668.1 160 756.8"/><path d="M500 440 Q497.6 674.4 490 765.6"/><path d="M500 440 Q581.6 674.4 840 765.6"/></svg>
-          <div class="week-map-hub" aria-hidden="true"><span>WEB PROGRAMMING</span><strong>배움의 지도</strong><span>하나씩 연결되는 기록</span></div>
-      <ol class="week-grid" aria-label="1주차부터 15주차까지 실습 기록">
-        <li><a class="week completed" href="practice/week01.html"><span class="week-number">1주차</span><span class="week-label">웹의 역사와 인터넷</span><span class="week-status">학습 기록 보기</span></a></li>
-        <li><a class="week completed" href="practice/week02.html"><span class="week-number">2주차</span><span class="week-label">HTML 문서의 기본</span><span class="week-status">학습 기록 보기</span></a></li>
-        <li><a class="week completed" href="practice/week03.html"><span class="week-number">3주차</span><span class="week-label">링크·이미지와 TOP</span><span class="week-status">학습 기록 보기</span></a></li>
-        <li><span class="week planned"><span class="week-number">4주차</span><span class="week-label">추석연휴</span></span></li>
-        <li><a class="week completed" href="practice/week05.html"><span class="week-number">5주차</span><span class="week-label">CSS 기초와 Git</span><span class="week-status">학습 기록 보기</span></a></li>
-        <li><a class="week completed" href="practice/week06.html"><span class="week-number">6주차</span><span class="week-label">HTML 구조와 CSS 표현</span><span class="week-status">학습 기록 보기</span></a></li>
-        <li><a class="week completed" href="practice/week07.html"><span class="week-number">7주차</span><span class="week-label">입력 폼과 실험실</span><span class="week-status">학습 기록 보기</span></a></li>
-        <li><span class="week planned"><span class="week-number">8주차</span><span class="week-label">중간고사</span></span></li>
-        <li><span class="week planned"><span class="week-number">9주차</span><span class="week-label">기입 예정</span></span></li>
-        <li><span class="week planned"><span class="week-number">10주차</span><span class="week-label">기입 예정</span></span></li>
-        <li><span class="week planned"><span class="week-number">11주차</span><span class="week-label">기입 예정</span></span></li>
-        <li><span class="week planned"><span class="week-number">12주차</span><span class="week-label">기입 예정</span></span></li>
-        <li><span class="week planned"><span class="week-number">13주차</span><span class="week-label">기입 예정</span></span></li>
-        <li><span class="week planned"><span class="week-number">14주차</span><span class="week-label">기입 예정</span></span></li>
-        <li><span class="week planned"><span class="week-number">15주차</span><span class="week-label">기입 예정</span></span></li>
-      </ol>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap site-footer">
-    <div><span class="footer-title">계속 배우는 중.</span><p>최종 수정일: <time datetime="2026-10-20">2026-10-20</time></p></div>
-  </footer>
-  <a class="floating-top" href="#top" aria-label="TOP: 페이지 맨 위로 이동"><span class="floating-top-arrow" aria-hidden="true">↑</span><span class="floating-top-label">TOP</span></a>
-  <dialog id="bus-certificate-dialog" class="certificate-dialog" aria-labelledby="bus-certificate-title">
-    <div class="certificate-dialog-header"><h2 id="bus-certificate-title">버스운전자격증 취득</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/bus-driver-certificate-redacted.png" alt="이름과 생년월일을 가린 버스운전자격 유효성 확인 결과" width="1840" height="854" loading="lazy" decoding="async">
-    <p class="certificate-caption">버스운전자격증 취득일 · <time datetime="2026-04-07">2026.04.07</time></p>
-  </dialog>
-  <dialog id="large-license-dialog" class="certificate-dialog" aria-labelledby="large-license-title">
-    <div class="certificate-dialog-header"><h2 id="large-license-title">1종 대형면허 갱신</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/driving-history-redacted.png" alt="개인정보가 가려진 운전경력증명서의 대형 및 보통 면허 발급 이력" width="1716" height="608" loading="lazy" decoding="async">
-    <p class="certificate-caption">1종 대형 면허 최초 취득일 · <time datetime="2026-02-11">2026.02.11</time></p>
-  </dialog>
-  <dialog id="standard-license-dialog" class="certificate-dialog" aria-labelledby="standard-license-title">
-    <div class="certificate-dialog-header"><h2 id="standard-license-title">1종 보통면허 취득</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/driving-history-redacted.png" alt="개인정보가 가려진 운전경력증명서의 보통면허 발급 이력" width="1716" height="608" loading="lazy" decoding="async">
-    <p class="certificate-caption">1종 보통 면허 최초 취득일 · <time datetime="2021-07-30">2021.07.30</time></p>
-  </dialog>
-  <dialog id="award-ucc-year1-dialog" class="certificate-dialog" aria-labelledby="award-ucc-year1-title">
-    <div class="certificate-dialog-header"><h2 id="award-ucc-year1-title">1학년 UCC 공모전</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/awards-history-redacted.png" alt="수여기관명이 가려진 고등학교 수상 경력 표" width="1262" height="832" loading="lazy" decoding="async">
-    <p class="certificate-caption">동상 · <time datetime="2018-12-03">2018.12.03</time> · 고등학교 1학년</p>
-  </dialog>
-  <dialog id="award-paper-dialog" class="certificate-dialog" aria-labelledby="award-paper-title">
-    <div class="certificate-dialog-header"><h2 id="award-paper-title">소논문대회(자연과학기타분야)</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/awards-history-redacted.png" alt="수여기관명이 가려진 고등학교 수상 경력 표" width="1262" height="832" loading="lazy" decoding="async">
-    <p class="certificate-caption">장려상 · <time datetime="2019-06-24">2019.06.24</time> · 고등학교 2학년</p>
-  </dialog>
-  <dialog id="award-club-dialog" class="certificate-dialog" aria-labelledby="award-club-title">
-    <div class="certificate-dialog-header"><h2 id="award-club-title">창의적체험활동 동아리 발표회</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/awards-history-redacted.png" alt="수여기관명이 가려진 고등학교 수상 경력 표" width="1262" height="832" loading="lazy" decoding="async">
-    <p class="certificate-caption">대상 · <time datetime="2019-11-07">2019.11.07</time> · 고등학교 2학년</p>
-  </dialog>
-  <dialog id="award-ucc-year2-dialog" class="certificate-dialog" aria-labelledby="award-ucc-year2-title">
-    <div class="certificate-dialog-header"><h2 id="award-ucc-year2-title">2학년 UCC 공모전</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/awards-history-redacted.png" alt="수여기관명이 가려진 고등학교 수상 경력 표" width="1262" height="832" loading="lazy" decoding="async">
-    <p class="certificate-caption">은상 · <time datetime="2019-11-26">2019.11.26</time> · 고등학교 2학년</p>
-  </dialog>
-  <dialog id="award-statistics-dialog" class="certificate-dialog" aria-labelledby="award-statistics-title">
-    <div class="certificate-dialog-header"><h2 id="award-statistics-title">통계 활용 발표회</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/awards-history-redacted.png" alt="수여기관명이 가려진 고등학교 수상 경력 표" width="1262" height="832" loading="lazy" decoding="async">
-    <p class="certificate-caption">금상 · <time datetime="2020-08-31">2020.08.31</time> · 고등학교 3학년</p>
-  </dialog>
-  <dialog id="oss-award-dialog" class="certificate-dialog" aria-labelledby="oss-award-title">
-    <div class="certificate-dialog-header"><h2 id="oss-award-title">오픈소스 소프트웨어(OSS) 활용 해커톤</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/oss-training-camp.png" alt="2022학년도 OSS아카데미 제2회 OSS TRAINING 캠프 장려상 사진, 하단 정보 가림" width="1448" height="1086" loading="lazy" decoding="async">
-    <p class="certificate-caption">장려상 · <time datetime="2022-09-22">2022.09.22</time> · 대학교 2학년</p>
-  </dialog>
-  <dialog id="ax-training-dialog" class="certificate-dialog" aria-labelledby="ax-training-title">
-    <div class="certificate-dialog-header"><h2 id="ax-training-title">중소벤처기업진흥공단 AX 교육 프로그램</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/ax-training.png" alt="개인정보가 가려진 AX 교육 맞춤연수 명찰과 교육장 현장 사진" width="1254" height="1254" loading="lazy" decoding="async">
-    <p class="certificate-caption">AX 교육 맞춤연수 현장 사진 · 이수 기간: <time datetime="2026-07-14">2026.07.14</time> ~ <time datetime="2026-07-16">2026.07.16</time></p>
-  </dialog>
-  <dialog id="apec-security-dialog" class="certificate-dialog" aria-labelledby="apec-security-title" aria-describedby="apec-security-caption">
-    <div class="certificate-dialog-header"><h2 id="apec-security-title">2025 APEC 경호경비작전</h2><button class="certificate-close" type="button" data-certificate-close autofocus>닫기 <span aria-hidden="true">×</span></button></div>
-    <img class="certificate-image" src="images/apec-security-operation.png" alt="2025 APEC 경호경비작전 · 이수 기간: 2025.10.25 ~ 2025.11.02" width="1712" height="196" loading="lazy" decoding="async">
-    <p id="apec-security-caption" class="certificate-caption">2025 APEC 경호경비작전 · 이수 기간: <time datetime="2025-10-25">2025.10.25</time> ~ <time datetime="2025-11-02">2025.11.02</time></p>
-  </dialog>
-</body>
-</html>
+<section class="intro" aria-label="주요 시공 분야" aria-roledescription="슬라이드 쇼">
+<div class="city" aria-hidden="true"></div>
+<div class="wrap intro-inner">
+<div class="intro-text" aria-live="polite" aria-atomic="true">
+<div class="kicker">ROOF &amp; WALL</div>
+<h1>지붕부터 외벽까지,<br>건물을 지키는 기술</h1>
+<p>지붕 방수, 외벽 균열 보수, 주차장 바닥 시공까지 펜테크가 함께합니다.</p>
+<a class="explore" href="#tech">시공 분야 살펴보기</a>
+</div>
+<div class="slide-nav">
+<button aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+<button aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<span>01</span><i></i>03
+</div>
+<a class="down" href="#fields">SCROLL DOWN <span class="down-line" aria-hidden="true"></span></a>
+</div>
+</section>
+<nav id="fields" class="wrap fields" aria-label="부위별 바로가기">
+<a href="#roof"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 23 24 6l21 17M8 24v17h32V24M15 23l9-7 9 7M20 41V29h8v12"/></svg><span><small>ROOF</small>지붕 방수</span></a>
+<a href="#wall"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 42h40M9 42V13l19-7v36m0-27 11 5v22M15 18v3m7-5v3m-7 7v3m7-5v3m-7 7v3m7-5v3m12-9v3m0 5v3"/></svg><span><small>WALL</small>외벽 보수·방수</span></a>
+<a href="#floor"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 17 24 6l21 11-21 11zM3 25l21 11 21-11M3 33l21 11 21-11M14 12l21 10M14 22l21-10"/></svg><span><small>FLOOR</small>바닥 시공</span></a>
+<a href="#project"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 10h14m14 0h14M10 7v11h28V7M6 25l5-7m31 7-5-7M15 18v7h18v-7M17 31h14v10H17zM24 25v6M22 36h4"/></svg><span><small>AIREKA</small>드론·AI 진단</span></a>
+</nav>
+<section class="hero" id="project" aria-labelledby="campaign">
+<div class="wrap hero-grid">
+<figure class="hero-film">
+<div class="film-player">
+<button type="button" data-film="b615Dmhrm4k" aria-label="에어레카 출범 현장 영상 재생">
+<img src="event.jpg" width="1280" height="720" alt="">
+<span class="film-play" aria-hidden="true">▶</span><span class="film-duration">01:50</span>
+</button>
+</div>
+<figcaption><span>옥상남TV · 에어레카 출범 현장</span><a class="yt" href="https://www.youtube.com/watch?v=b615Dmhrm4k" target="_blank" rel="noopener">YouTube에서 보기</a></figcaption>
+</figure>
+<div class="event">
+<p class="badge">2027년 외벽 공사 예정 단지 대상</p>
+<h2 id="campaign">에어레카 프로젝트 <b>50</b></h2>
+<p class="benefit">선정된 50개 단지에 <strong>1차 서비스 무료</strong></p>
+<p>2027년에 외벽 균열 보수와 재도장을 계획 중인 아파트 단지라면 신청하세요.</p>
+<p>드론 촬영과 AI 분석으로 외벽 균열을 찾고, 건물 상태와 보수 과정을 기록해 시공 전후를 비교할 수 있습니다.</p>
+<div class="event-actions">
+<a class="btn" href="contact.html?type=project50&amp;part=air#form">프로젝트 50 신청하기</a>
+<a href="method.html#air">진단 방법 보기</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tech" class="tech" aria-labelledby="tech-title">
+<div class="heading wrap">
+<div class="tag">WHAT WE DO</div>
+<h2 id="tech-title">부위별 공법과 시공 기준</h2>
+
+</div>
+<div class="band">
+<article class="panel" id="roof">
+<small>ROOF · 루프가드 · 폴리우레아</small>
+<h3>지붕방수</h3>
+<p class="stat"><span aria-hidden="true">내구 기간</span><b aria-label="내구 기간 10년 이상">10년 이상</b></p>
+<div class="reveal"><div>
+<ul>
+<li><strong>7공정</strong>: 하도, 띠 작업, 시트 부착·함침, 중도 2회, 차열 상도 순서</li>
+<li>기존 방수층이 안정적이면 <strong>철거 없이</strong> 덮어 시공해 공사 기간과 폐기물 비용을 줄입니다.</li>
+<li>폴리우레아는 분사 후 <strong>20~30초</strong>에 굳는 이음새 없는 방수막입니다.</li>
+</ul>
+<div class="panel-actions"><a class="btn" href="contact.html?part=roof#form">지붕 견적 신청</a><a href="method.html#roof">공법 자세히</a><a class="case-link" href="#case-roof">시공 사례 보기</a></div>
+</div></div>
+</article>
+<article class="panel" id="wall">
+<small>WALL · 월터가드</small>
+<h3>외벽보수&amp;방수</h3>
+<p class="stat"><span aria-hidden="true">재도장 주기</span><b aria-label="재도장 주기 8~10년">8~10년</b></p>
+<div class="reveal"><div>
+<ul>
+<li><strong>6공정</strong>으로 미세 균열 위에도 끊기지 않는 방수막을 만듭니다.</li>
+<li>시공 전 <strong>드론·AI</strong>로 균열 위치·길이·심각도를 확인해 보수 범위를 정합니다.</li>
+<li>ALC·적벽돌·노출 콘크리트·타일·드라이비트 외벽에 시공합니다.</li>
+</ul>
+<div class="panel-actions"><a class="btn" href="contact.html?part=wall#form">외벽 견적 신청</a><a href="method.html#wall">공법 자세히</a><a class="case-link" href="#case-wall">시공 사례 보기</a></div>
+</div></div>
+</article>
+<article class="panel" id="floor">
+<small>FLOOR · 펜터가드 · 로드가드</small>
+<h3>바닥재</h3>
+<p class="stat"><span aria-hidden="true">차량 통행까지</span><b aria-label="차량 통행까지 약 1일">약 1일</b></p>
+<div class="reveal"><div>
+<ul>
+<li>VOC가 거의 없는 <strong>저취</strong> 조성이라 시공 중 냄새 민원이 적습니다.</li>
+<li>혹한기를 제외하면 <strong>겨울에도</strong> 시공합니다.</li>
+<li>로드가드는 횡단보도·어린이보호구역의 <strong>미끄럼방지 포장</strong>입니다 (특허 제10-2485610호).</li>
+</ul>
+<div class="panel-actions"><a class="btn" href="contact.html?part=floor#form">바닥 견적 신청</a><a href="method.html#floor">공법 자세히</a><a class="case-link" href="#case-floor">시공 사례 보기</a></div>
+</div></div>
+</article>
+</div>
+</section>
+
+<section class="showcase" id="examples" aria-labelledby="case-title">
+<div class="wrap">
+<div class="case-head">
+<h2 id="case-title">대표 시공 영상</h2>
+<div class="case-controls">
+<button type="button" aria-label="이전 시공 영상">이전</button>
+<span>01 / 02</span>
+<button type="button" aria-label="다음 시공 영상">다음</button>
+<button type="button" aria-label="자동 전환 일시정지"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<a class="film-more" href="videos.html">영상 전체 보기</a>
+</div>
+<div class="case-grid">
+<article id="case-roof" tabindex="-1"></article>
+<article id="case-wall" tabindex="-1"></article>
+<article id="case-floor" tabindex="-1"></article>
+</div>
+</div>
+</section>
+
+<section class="finale wrap">
+<div class="finale-left">
+<div class="finale-head"><h2>특허 공법</h2></div>
+<div class="patents">
+<p><small>펜터가드</small>바닥재 시공방법 및 바닥재<strong>제10-1924227호</strong></p>
+<p><small>펜터가드</small>친환경 폴리우레탄계 포장도료<strong>제10-2864606호</strong></p>
+<p><small>로드가드</small>미끄럼방지 보행로 포장<strong>제10-2485610호</strong></p>
+</div>
+<div class="quick">
+<a href="company.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M10 42V13l18-7v36m0-26 11 5v21M16 18v3m6-5v3m-6 7v3m6-5v3m-6 7v3m6-5v3m11-10v3m0 5v3"/></svg><b>회사 소개</b><span>특허·인증과 걸어온 길</span><em>바로가기</em></a>
+<a href="partner.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22l10-10 10 6 10-6 10 10-14 14a4 4 0 0 1-6 0L4 22Zm10-10 10 14"/></svg><b>협약사 모집</b><span>시공 기술과 자료, 협약 문의</span><em>바로가기</em></a>
+</div>
+</div>
+<div class="finale-right">
+<div class="finale-head"><h2>상담 절차</h2></div>
+<ol class="steps">
+<li>상담</li><li>현장 진단</li><li>견적 안내</li><li>시공</li>
+</ol>
+<div class="finale-actions"><a class="btn" href="contact.html#form">견적 문의하기</a></div>
+</div>
+</section>
+</main>
+
+<dialog id="apply" class="info" aria-labelledby="apply-title">
+<div class="apply-panel">
+<div class="apply-head">
+<div><span>APPLY</span><h2 id="apply-title">시공 견적 신청</h2><p>실습용 양식입니다. 입력한 정보와 파일은 전송되지 않습니다.</p><p>별표(*)는 필수 항목입니다.</p></div>
+<button type="button" class="apply-close" data-close aria-label="신청 창 닫기">×</button>
+</div>
+<!-- contact.html 폼과 같은 항목: 한쪽을 고치면 다른 쪽도 고친다 -->
+<p id="case-context" hidden></p>
+<form novalidate autocomplete="off" enctype="multipart/form-data">
+<label>문의 유형<select name="type"><option value="quote">견적 문의</option><option value="project50">에어레카 프로젝트 50 신청</option><option value="partner">협약 문의</option></select></label>
+<label>부위<select name="part"><option value="other">기타 · 미정</option><option value="roof">지붕방수</option><option value="wall">외벽보수&amp;방수</option><option value="floor">바닥재</option><option value="air">에어레카(검사)</option></select></label>
+<label>담당자명 *<input name="person" required maxlength="50" placeholder="담당자명을 입력해 주세요."><small></small></label>
+<label>업체명 *<input name="company" required maxlength="100" placeholder="업체명 또는 단지명을 입력해 주세요."><small></small></label>
+<label>연락처 *<input type="tel" name="phone" required placeholder="010-0000-0000" maxlength="16"><small></small></label>
+<label>이메일 *<input type="email" name="email" required maxlength="254" placeholder="example@email.com"><small></small></label>
+<label class="wide">문의 내용 *<textarea name="message" rows="5" maxlength="2000" required placeholder="현장 위치와 문제가 생긴 부위를 알려주세요."></textarea><small></small></label>
+<label class="wide file-field">파일 업로드<span class="file-box"><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.zip"><span class="file-name">파일을 선택해 주세요.</span><span class="file-btn" aria-hidden="true">파일 선택</span></span><span class="file-note">현장 사진·도면 등 1개, 10MB 이하 (PDF, JPG, PNG, HWP, DOC, XLS, ZIP)</span><small></small></label>
+<div class="wide privacy"><label class="privacy-check"><input type="checkbox" name="agree" required> (필수) 개인정보 수집·이용에 동의합니다.<small></small></label><div class="privacy-box" tabindex="0" role="region" aria-label="개인정보 수집·이용 안내"><p>㈜펜테크는 「개인정보 보호법」 제15조 및 제22조에 따라 문의 처리에 필요한 최소한의 개인정보만 수집하며, 수집 전 아래 내용을 알려 드리고 동의를 받습니다.</p><b>1. 수집·이용 목적</b><p>견적·협약 문의 및 에어레카 프로젝트 50 신청 접수, 본인 확인, 상담 회신과 결과 안내</p><b>2. 수집 항목</b><p>(필수) 담당자명, 업체명(단지명), 연락처, 이메일, 문의 내용<br>(선택) 업로드 파일, 공사 부위</p><b>3. 보유·이용 기간</b><p>문의 처리가 끝나면 지체 없이 파기합니다(「개인정보 보호법」 제21조). 다만 다른 법령에서 보존을 정한 경우에는 그 기간 동안만 보관합니다.</p><b>4. 동의를 거부할 권리와 불이익</b><p>개인정보 수집·이용에 동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 온라인 문의 접수가 어려우며, 전화(1599-7041)로 상담받으실 수 있습니다(「개인정보 보호법」 제15조 제2항).</p><b>5. 제3자 제공 및 처리 위탁</b><p>수집한 개인정보는 다른 회사나 기관에 제공하거나 위탁하지 않습니다. 법령에 따라 요청받은 경우는 예외로 합니다(「개인정보 보호법」 제17조, 제18조).</p><b>6. 업로드 파일 안내</b><p>파일에는 주민등록번호 등 고유식별정보(제24조)와 건강·종교 등 민감정보(제23조)를 넣지 말아 주세요. 파일은 문의 내용 확인에만 쓰며, 문의 처리 후 함께 파기합니다.</p><b>7. 정보주체의 권리</b><p>언제든지 개인정보의 열람, 정정·삭제, 처리정지를 요구하실 수 있습니다(「개인정보 보호법」 제35조~제37조). 요청은 고객문의 1599-7041로 해 주세요.</p><b>8. 만 14세 미만 아동</b><p>펜테크는 만 14세 미만 아동의 개인정보를 받지 않습니다(「개인정보 보호법」 제22조의2).</p></div></div>
+<button type="submit" class="btn" disabled>입력 내용 확인</button>
+<p role="status" class="wide"></p>
+</form>
+<p class="apply-call">전화가 편하시면 <a href="tel:1599-7041">1599-7041</a></p>
+</div>
+</dialog>
+
+<footer></footer>
+</body></html>

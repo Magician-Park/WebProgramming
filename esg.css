@@ -1,0 +1,36 @@
+/* ESG: 사진 왼쪽 + 핵심 실천 체크 목록 오른쪽, 마지막은 파란우산 배너 */
+.info .esg-wrap{border:0}
+.esg-eyebrow{margin:0 0 10px!important;font:700 13px Arial!important;letter-spacing:.14em;color:var(--brand)!important}
+.info .esg-title{font-size:clamp(26px,2.8vw,40px);line-height:1.35}
+.info .esg-intro{margin:16px 0 0;padding-bottom:40px;border-bottom:1px solid #d9e2e5}
+.esg-row{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(30px,5vw,72px);margin-top:clamp(56px,7vw,96px)}
+.esg-row header{grid-column:1/-1}
+.info .esg-row h2{font-size:clamp(24px,2.4vw,34px)}
+.esg-row h2 em{font-style:normal;color:var(--brand)}
+.esg-row h2 span{font-size:.8em}
+.info .esg-row header p{margin:8px 0 0}
+.esg-row>img{display:block;width:100%;height:auto;border-radius:16px;transition:transform .35s}
+.esg-row:hover>img{transform:translateY(-4px)}
+.info .esg-list h3{margin:6px 0 16px!important;font-size:19px}
+.esg-list ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.esg-list li{padding:18px 20px 18px 52px;border-radius:10px;background:#f3f6f8 url(img/esg/s02_check.webp) 20px center/20px no-repeat;color:#3a4a6b;line-height:1.5;transition:background-color .2s,transform .2s}
+.esg-list li:hover{background-color:#e7eef7;transform:translateX(4px)}
+.esg-banner{grid-column:1/-1;padding:clamp(36px,5vw,70px) clamp(28px,5vw,64px);min-height:300px;box-sizing:border-box;border-radius:18px;color:white;background:#001a3c url(img/esg/s02_04.webp) right center/cover no-repeat}
+.info .esg-banner h3{max-width:620px;margin:0!important;color:#7fb2ff;font-size:clamp(20px,1.9vw,26px);line-height:1.45}
+.info .esg-banner p{max-width:560px;margin:18px 0 0;color:#d5def0}
+.esg-circles{display:flex;flex-wrap:wrap;margin:34px 0 0;padding:0;list-style:none}
+.esg-circles li{display:grid;place-items:center;width:166px;aspect-ratio:1;margin-right:-14px;border-radius:50%;background:#ffffff26;color:white;font-size:15px;line-height:1.6;text-align:center;transition:background .25s,transform .25s}
+.esg-circles li:hover{background:#ffffff40;transform:translateY(-4px)}
+.info section .esg-banner .esg-more{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:5px 5px 5px 20px;border-radius:99px;background:white;color:var(--navy);font-size:14px;font-weight:700;transition:box-shadow .25s,transform .25s}
+.info section .esg-banner .esg-more:is(:hover,:focus-visible){text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px #0005}
+.esg-plus{position:relative;width:30px;height:30px;border-radius:50%;background:var(--brand);transition:transform .3s}
+.esg-plus:before,.esg-plus:after{content:'';position:absolute;left:50%;top:50%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:white}
+.esg-plus:after{transform:rotate(90deg)}
+.esg-more:is(:hover,:focus-visible) .esg-plus{transform:rotate(90deg)}
+@media(max-width:800px){
+ .esg-row{grid-template-columns:1fr}
+ .esg-banner{background-position:70% center}
+ .info .esg-banner h3,.info .esg-banner p{text-shadow:0 1px 8px #001a3c}
+ .esg-circles li{width:calc(50% + 7px);max-width:150px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.esg-row>img,.esg-list li,.esg-circles li,.esg-more,.esg-plus{transition:none}}

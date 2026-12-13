@@ -1,0 +1,183 @@
+(() => {
+const { labels, player, external, bind, find } = fieldMedia;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const film = document.querySelector('.hero-film');
+const origin = 'https://www.youtube-nocookie.com';
+// 두 현장을 같은 그리드 칸에 배치해 긴 제목에 맞춰 높이를 확보한다.
+const pairs = [
+  ['7xTBTR9cNz8', '36cPU5Ue2kc'],
+  ['ntsHWE8hDDk', 'ACqCK0UZCUY'],
+  ['K12KtaUPbeA', 'EJSu142axtE']
+];
+for (const pair of pairs) {
+  const key = find(pair[0])[1];
+  const card = document.querySelector('#case-' + key);
+  card.innerHTML = `<div class="case-bar"><strong>${labels[key]}</strong></div>
+    <div class="case-track"></div>
+    <div class="case-links"><a data-case="${pair[0]}" href="contact.html?part=${key}#form">비슷한 공사 문의</a>${external(pair[0])}</div>`;
+  const track = card.querySelector('.case-track');
+  pair.forEach((id, i) => {
+    const item = find(id);
+    const [, , , title, place] = item;
+    const slide = document.createElement('div');
+    slide.className = 'case-body';
+    slide.inert = i !== 0;
+    slide.innerHTML = `${player(item)}<h3>${place}</h3><p class="case-title-text">${title}</p>`;
+    track.append(slide);
+    bind(slide);
+  });
+}
+const grid = document.querySelector('.case-grid');
+const controls = document.querySelector('.case-controls');
+const [back, forward, toggle] = controls.querySelectorAll('button');
+let current = 0;
+let automatic = !still;
+let timer;
+function schedule() {
+  clearTimeout(timer);
+  if (!automatic || document.hidden || !visible) return;
+  timer = setTimeout(() => {
+    if (grid.querySelector('iframe, .case-body:focus-within, .case-links:focus-within, .case-links:hover') || document.querySelector('#apply[open]')) {
+      schedule();
+      return;
+    }
+    advance(1);
+  }, 6000);
+}
+function advance(direction) {
+  current = (current + direction + 2) % 2;
+  controls.querySelector('span').textContent = current ? '02 / 02' : '01 / 02';
+  for (const track of grid.querySelectorAll('.case-track')) {
+    const old = track.children[1-current];
+    const next = track.children[current];
+    const frame = old.querySelector('iframe');
+    if (frame) {
+      frame.remove();
+      old.querySelector('button').hidden = false;
+    }
+    old.inert = true;
+    next.inert = false;
+    const id = next.querySelector('[data-film]').dataset.film;
+    const links = track.parentElement.querySelector('.case-links');
+    links.querySelector('[data-case]').dataset.case = id;
+    links.querySelector('.film-external').href = 'https://www.youtube.com/watch?v=' + id;
+    if (!still) {
+      next.animate([{transform:'translateX('+direction*100+'%)'},{transform:'translateX(0)'}],{duration:480,easing:'ease-out'});
+      old.animate([{visibility:'visible',transform:'translateX(0)'},{visibility:'visible',transform:'translateX('+(-direction*100)+'%)'}],{duration:480,easing:'ease-out'});
+    }
+  }
+  schedule();
+}
+function updateToggle() {
+  toggle.setAttribute('aria-label', automatic ? '자동 전환 일시정지' : '자동 전환 시작');
+  toggle.querySelector('path').setAttribute('d', automatic ? 'M8 5v14M16 5v14' : 'M7 4v16l12-8z');
+  schedule();
+}
+let visible = false;
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  schedule();
+}).observe(grid);
+document.addEventListener('visibilitychange', schedule);
+back.onclick = () => advance(-1);
+forward.onclick = () => advance(1);
+toggle.onclick = () => { automatic = !automatic; updateToggle(); };
+updateToggle();
+bind(film);
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) film.querySelector('iframe')?.contentWindow.postMessage(
+    JSON.stringify({event:'command', func:'pauseVideo', args:[]}), origin);
+}).observe(film);
+
+// 다른 영상을 재생하면 이전 플레이어를 표지로 되돌린다.
+document.querySelector('main').addEventListener('click', event => {
+  if (!event.target.closest('button[data-film]')) return;
+  const previous = document.querySelector('main .film-player iframe');
+  if (previous) {
+    previous.previousElementSibling.hidden = false;
+    previous.remove();
+  }
+}, true);
+
+// 견적 신청 창: 이 페이지의 contact.html#form 링크는 페이지를 떠나지 않고 창을 띄운다
+const dialog = document.querySelector('#apply');
+const form = dialog.querySelector('form');
+let selected;
+function updateContext() {
+  const context = dialog.querySelector('#case-context');
+  context.hidden = !selected || form.elements.type.value !== 'quote' || form.elements.part.value !== selected[1];
+}
+form.addEventListener('change', updateContext);
+
+function openApply(url, caseId) {
+  const video = document.querySelector('main .film-player iframe');
+  video?.contentWindow.postMessage(JSON.stringify({event:'command', func:'pauseVideo', args:[]}), origin);
+  const context = dialog.querySelector('#case-context');
+  selected = find(caseId);
+  context.textContent = selected ? '참고 현장 · ' + selected[4] + ' / ' + labels[selected[1]] : '';
+  for (const select of form.querySelectorAll('select')) {
+    const choice = url.searchParams.get(select.name);
+    select.value = [...select.options].some(option => option.value === choice) ? choice : select.options[0].value;
+    select.dispatchEvent(new Event('change'));
+  }
+  updateContext();
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+function closeApply() {
+  if (dialog.classList.contains('closing')) return;
+  dialog.classList.add('closing');
+  setTimeout(() => {
+    dialog.close();
+    dialog.classList.remove('closing');
+    form.reset();
+  }, still ? 0 : 280);
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const url = new URL(link.href);
+  if (!url.pathname.endsWith('/contact.html') || url.hash !== '#form') return;
+  event.preventDefault();
+  openApply(url, link.dataset.case);
+});
+dialog.addEventListener('cancel', event => { event.preventDefault(); closeApply(); });
+dialog.addEventListener('click', event => {
+  if (event.target === dialog || event.target.closest('[data-close]')) closeApply();
+});
+
+})();
+
+// 자동 전환 없이 방문자가 분야를 선택한다.
+(() => {
+  const intro = document.querySelector('.intro-text');
+  const title = intro.querySelector('h1');
+  const description = intro.querySelector('p');
+  const link = intro.querySelector('a');
+  const label = intro.querySelector('.kicker');
+  const controls = document.querySelector('.slide-nav');
+  const slides = [
+    ['hero-wall.jpg', label.textContent, title.innerHTML, description.textContent, link.firstChild.data, '#tech'],
+    ['hero-facade.jpg', 'AIREKA', '외벽의 작은 균열도<br>드론으로 찾습니다', '드론 촬영과 AI 분석으로 균열 위치와 길이를 확인하고 보수 범위를 정합니다.', '프로젝트 50 보기 ', '#project'],
+    ['hero-floor.jpg', 'FLOOR SYSTEM', '사람과 차가 다니는<br>바닥을 더 안전하게', '주차장 바닥재부터 보행로 미끄럼 방지 포장까지, 현장에 맞는 공법을 확인하세요.', '바닥 공법 보기 ', '#floor']
+  ];
+  let index = 0;
+  function move(step) {
+    index = (index + step + slides.length) % slides.length;
+    const [image, category, heading, copy, action, target] = slides[index];
+    document.querySelector('.city').style.backgroundImage = 'url(' + image + ')';
+    label.textContent = category;
+    title.innerHTML = heading;
+    description.textContent = copy;
+    link.firstChild.data = action;
+    link.href = target;
+    controls.querySelector('span').textContent = String(index + 1).padStart(2, '0');
+    controls.style.setProperty('--progress', (index + 1) / slides.length * 100 + '%');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      intro.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],300);
+    }
+  }
+  controls.children[0].onclick = () => move(-1);
+  controls.children[1].onclick = () => move(1);
+})();

@@ -1,0 +1,40 @@
+/* 협약사 리스트 */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.list-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.info .list-head p{margin:12px 0 0}
+.list-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.info .list-tools input{margin:0;min-width:min(320px,80vw);min-height:48px;border-radius:30px;padding:0 20px}
+.info .list-tools .excel{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #c9d4d9;border-radius:30px;color:var(--navy)!important;background:white!important;font-weight:650;transition:border-color .2s,transform .18s,box-shadow .18s}
+.info .list-tools .excel:is(:hover,:focus-visible){border-color:var(--brand);transform:translateY(-2px);box-shadow:0 8px 18px #101e3920}
+.partner-filters small{margin-left:4px;font:12px Arial;opacity:.75}
+.info .list-count{margin:0 0 12px;color:#4a5b7c}
+.info .list-count b{min-width:0;margin-right:2px;color:var(--brand);font-size:20px}
+.table-scroll{border-top:2px solid var(--navy)}
+.partner-table{width:100%;border-collapse:collapse;font-size:15px}
+.partner-table th,.partner-table td{padding:15px 12px;border-bottom:1px solid #e1e7ea;text-align:left;vertical-align:top;line-height:1.55}
+.partner-table thead th{color:#4a5b7c;font-size:14px;font-weight:650;background:#f6f9fa}
+.partner-table tbody th{font-weight:650;color:var(--navy);white-space:nowrap}
+.partner-table .no{width:56px;color:#6b7a99;font:14px Arial}
+.partner-table .region{width:96px;color:var(--brand);font-weight:650;white-space:nowrap}
+.partner-table .tel{white-space:nowrap}
+.info .partner-table .tel a{color:var(--navy);background:none}
+.info .partner-table .tel a:hover{color:var(--brand)}
+.partner-table .addr{color:#4a5b7c}
+.partner-table tbody tr{transition:background .15s}
+.partner-table tbody tr:hover{background:#f1f5fc}
+.info .partner-empty{padding:40px 0;text-align:center;color:#4a5b7c}
+.list-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:34px}
+.info .list-foot p{margin:0}
+@media(max-width:760px){
+  .partner-table thead{display:none}
+  .partner-table,.partner-table tbody,.partner-table tr,.partner-table th,.partner-table td{display:block;width:auto}
+  .partner-table tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:16px 4px;border-bottom:1px solid #e1e7ea}
+  .partner-table tr[hidden]{display:none}
+  .partner-table th,.partner-table td{padding:0;border:0}
+  .partner-table .no{display:none}
+  .partner-table .region{grid-row:1;grid-column:1;width:auto;font-size:14px}
+  .partner-table tbody th{grid-row:1;grid-column:2;white-space:normal}
+  .partner-table .tel,.partner-table .addr{grid-column:1/-1;font-size:14px}
+  .info .list-tools input{min-width:0;width:100%}
+  .list-tools,.list-tools .search{width:100%}
+}

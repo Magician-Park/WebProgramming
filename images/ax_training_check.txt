@@ -1,8 +1,0 @@
-AX 교육 프로그램 자료·앱 데모 확인
-- 내용 옆 사진 아이콘: ax-training-dialog에 교육 사진과 이수 기간 표시.
-- 제목 및 트럭 아이콘: https://magician-park.github.io/Claude_AI_APP/app-demo.html 연결.
-- 트럭 아이콘: 첨부한 앱 아이콘의 트럭·속도선을 바탕으로 만든 단색 SVG. 기존 사진·저장소 아이콘과 같은 초록색·연녹색 배경·16px 크기.
-- 접근성: 팜카고 앱 데모 이름, 툴팁, 키보드 초점 표시 및 Enter 이동 확인.
-- 목적지: 팜카고 — 농업 화물 배차 데모. HTTP 200 및 실제 Chrome 문서 로드 확인.
-- 모바일: 교육 분류에서 아이콘 표시·표 내부 가로 스크롤 확인, 페이지 폭 넘침 없음.
-- 화면: check_all_desktop.jpg, check_app_demo_mobile.jpg.

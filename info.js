@@ -1,0 +1,109 @@
+(() => {
+  const form = document.querySelector('.info form');
+  if (!form) return;
+  const params = new URLSearchParams(location.search);
+  for (const select of form.querySelectorAll('select')) {
+    const choice = params.get(select.name);
+    if ([...select.options].some(option => option.value === choice)) select.value = choice;
+  }
+  const submit = form.querySelector('button');
+  const status = form.querySelector('[role=status]');
+  const { type, part, message } = form.elements;
+  const title = document.querySelector('#apply-title');
+  const options = {
+    quote: ['시공 견적 신청', message.placeholder],
+    partner: ['협약 문의', '활동 지역과 관심 있는 공법을 알려주세요.'],
+    project50: ['에어레카 프로젝트 50 신청', '단지명, 소재지와 2027년 외벽 보수·재도장 예정 시기를 알려주세요.']
+  };
+  let previousPart = part.value;
+  function updateType() {
+    const project = type.value === 'project50';
+    if (project && !part.disabled) previousPart = part.value;
+    if (project) part.value = 'air';
+    else if (part.disabled) part.value = previousPart;
+    part.disabled = project;
+    const [heading, prompt] = options[type.value];
+    title.textContent = heading;
+    message.placeholder = prompt;
+    status.textContent = '';
+  }
+  updateType();
+  type.addEventListener('change', updateType);
+  part.addEventListener('change', () => {
+    if (type.value === 'project50') part.value = 'air';
+  });
+  const messages = {
+    person: '담당자명을 입력하세요.',
+    company: '업체명을 입력하세요.',
+    email: '이메일을 입력하세요.',
+    phone: '연락처를 입력하세요.',
+    message: '문의 내용을 입력하세요.',
+    agree: '개인정보 이용에 동의해 주세요.'
+  };
+  function validate(field) {
+    const value = field.value.trim();
+    if (field.required && (!value || field.validity.valueMissing)) return messages[field.name];
+    if (field.name === 'phone' && !/^\d{2,4}-?\d{3,4}-?\d{4}$|^\d{4}-?\d{4}$/.test(value)) {
+      return '연락처는 숫자와 하이픈으로 입력하세요. 예) 010-0000-0000';
+    }
+    if (field.validity.typeMismatch) return '이메일 주소를 확인하세요.';
+    if (field.type === 'file' && field.files[0]) {
+      const upload = field.files[0];
+      if (!/\.(pdf|jpe?g|png|hwpx?|docx?|xlsx?|zip)$/i.test(upload.name)) return 'PDF, JPG, PNG, HWP, DOC, XLS, ZIP 파일만 올릴 수 있습니다.';
+      if (upload.size > 10 * 1024 * 1024) return '파일은 10MB 이하로 올려 주세요.';
+    }
+    return '';
+  }
+  function check(field) {
+    const message = validate(field);
+    const error = field.closest('label').querySelector('small');
+    error.id = field.name + '-error';
+    error.textContent = message;
+    field.setAttribute('aria-describedby', error.id);
+    field.setAttribute('aria-invalid', String(Boolean(message)));
+    return Boolean(message);
+  }
+  form.addEventListener('input', event => {
+    status.textContent = '';
+    if (event.target.getAttribute('aria-invalid') === 'true') check(event.target);
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const errors = [...form.querySelectorAll('[required],input[type=email],input[type=file]')].filter(check);
+    if (errors.length) return errors[0].focus();
+    status.textContent = '입력 내용을 확인했습니다. 실습용 양식으로 실제 문의는 접수되지 않습니다.';
+  });
+  const upload = form.elements.file;
+  const fileName = form.querySelector('.file-name');
+  upload.addEventListener('change', () => {
+    fileName.textContent = upload.files[0]?.name || '파일을 선택해 주세요.';
+    fileName.classList.toggle('on', Boolean(upload.files[0]));
+    check(upload);
+  });
+  form.addEventListener('reset', () => {
+    part.disabled = false;
+    fileName.textContent = '파일을 선택해 주세요.';
+    fileName.classList.remove('on');
+    status.textContent = '';
+    for (const field of form.querySelectorAll('[aria-invalid]')) {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      field.closest('label').querySelector('small').textContent = '';
+    }
+  });
+  submit.disabled = false;
+})();
+
+(() => {
+  const filters = document.querySelectorAll('.questions button');
+  const rows = document.querySelectorAll('.questions details');
+  for (const row of rows) {
+    row.addEventListener('toggle', () => row.querySelector('summary').setAttribute('aria-expanded', String(row.open)));
+  }
+  for (const button of filters) {
+    button.addEventListener('click', () => {
+      for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
+      for (const row of rows) row.hidden = button !== filters[0] && row.dataset.group !== button.textContent;
+    });
+  }
+})();

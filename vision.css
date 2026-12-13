@@ -1,0 +1,23 @@
+/* 회사비전: 2x2 카드가 아래 배경 사진 위에 걸쳐 놓인다 */
+.info .vs{padding:clamp(50px,6vw,90px) 0 clamp(80px,10vw,150px);border:0;background:url(img/vision/s02_bg.webp) center bottom/100% auto no-repeat}
+.vs-eyebrow{margin:0 0 12px!important;font:700 13px Arial!important;letter-spacing:.14em;color:var(--brand)!important}
+.info .vs h2{font-size:clamp(28px,3vw,44px);line-height:1.4}
+.vs h2 em{font-style:normal;color:var(--brand)}
+.vs-cards{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px;counter-reset:v}
+.vs-cards li{display:grid;grid-template-columns:auto 1fr auto;gap:16px 18px;align-items:start;padding:clamp(26px,3vw,40px);border-radius:16px;background:#f3f6f8;box-shadow:0 10px 30px #10203a10;transition:transform .25s,box-shadow .25s,background .25s}
+.vs-cards li:hover{transform:translateY(-6px);background:white;box-shadow:0 18px 40px #10203a22}
+.vs-num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2f6fdc;color:white;font:700 12px Arial}
+.info .vs-cards h3{margin:3px 0 0!important;font-size:21px}
+.vs-cards b{display:block;margin-top:16px;color:var(--navy);font-size:17px}
+.info .vs-cards p{margin:8px 0 0;font-size:15px;line-height:1.7}
+.vs-cards img{width:clamp(56px,5vw,72px);height:auto;transition:transform .3s}
+.vs-cards li:hover img{transform:scale(1.08) rotate(-4deg)}
+@media(max-width:800px){
+ .vs-cards{grid-template-columns:1fr}
+ .vs h2 br{display:none}
+ .vs-cards li{grid-template-columns:auto 1fr;position:relative}
+ .vs-cards img{position:absolute;top:22px;right:22px;width:44px}
+ .vs-cards li>div{padding-right:40px}
+ .info .vs{background-size:auto 260px}
+}
+@media(prefers-reduced-motion:reduce){.vs-cards li,.vs-cards img{transition:none}}

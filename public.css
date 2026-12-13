@@ -1,0 +1,25 @@
+/* 관급 시공사례: 왼쪽 영상, 오른쪽 설명 (짝수 현장은 좌우를 바꾼다) */
+.cover-sub{margin:-14px 0 0;color:#d7e3ea;font-size:clamp(15px,1.3vw,19px)}
+.public-index{display:flex;flex-wrap:wrap;gap:10px;padding-block:26px}
+.public-index a{padding:10px 18px;border:1px solid #cfdadd;border-radius:30px;font-weight:600;color:#3a4a6b;transition:border-color .2s,color .2s,transform .18s}
+.public-index a:is(:hover,:focus-visible){border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.info .case{padding-block:clamp(56px,7vw,110px);border:0;scroll-margin-top:var(--head)}
+.info .case:nth-of-type(odd){background:#f2f5f8}
+.case>.wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
+.case:nth-of-type(even) figure{order:2}
+.case figure{margin:0}
+.case .film-player{border-radius:6px}
+.case figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:#3a4a6b}
+.info .case .eyebrow{color:var(--brand);font-weight:700;margin:0;font-size:clamp(15px,1.1vw,18px)}
+.info .case h2{font-size:clamp(30px,3vw,52px);line-height:1.22;letter-spacing:-.06em;margin:12px 0 14px}
+.info .case .benefit{font-size:clamp(18px,1.5vw,26px);color:var(--navy);margin:0 0 18px}
+.case .benefit strong{color:var(--brand)}
+.info .case .desc{color:#3a4a6b;line-height:1.75;font-size:clamp(15px,1.1vw,18px);margin:0}
+.case-actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px;font-weight:650}
+.case-actions .btn{min-height:54px}
+.info .case-end{border:0;text-align:center;padding-block:clamp(60px,7vw,110px)}
+.case-end .case-actions{justify-content:center}
+@media(max-width:900px){
+  .case>.wrap{grid-template-columns:1fr}
+  .case:nth-of-type(even) figure{order:0}
+}
