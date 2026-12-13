@@ -36,12 +36,12 @@
 .panel small{font:700 13px Arial;letter-spacing:.12em;color:#a9c4ff}
 .panel h3{font-size:clamp(30px,2.6vw,44px);letter-spacing:-.05em;margin:14px 0 8px}
 .stat{margin:18px 0 0}
-.stat b{display:block;font-size:clamp(40px,3.8vw,64px);letter-spacing:-.04em;line-height:1.1;color:#7ea6ff}
+.stat b{display:block;font-size:clamp(40px,3.8vw,64px);letter-spacing:-.04em;line-height:1.1;color:var(--brand-on-dark)}
 .reveal{display:grid;grid-template-rows:1fr;width:100%}
 .reveal>div{overflow:hidden}
 .panel ul{list-style:none;padding:0;margin:28px 0 24px;text-align:left;line-height:1.65;color:#e6edf3}
 .panel li{position:relative;padding-left:16px;margin:10px 0}
-.panel li:before{content:'';position:absolute;left:0;top:.72em;width:5px;height:5px;background:#7ea6ff}
+.panel li:before{content:'';position:absolute;left:0;top:.72em;width:5px;height:5px;background:var(--brand-on-dark)}
 .panel-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;padding-bottom:4px}
 .panel-actions a:not(.btn){font-weight:650;border-bottom:1px solid #ffffff80;padding-bottom:3px}
 .panel:is(:hover,:focus-within,:target){background:#10357fa8}
