@@ -181,3 +181,32 @@ dialog.addEventListener('click', event => {
   controls.children[0].onclick = () => move(-1);
   controls.children[1].onclick = () => move(1);
 })();
+
+// 스크롤 효과: 화면에 들어오면 카드를 왼쪽부터 차례로 올리고, 강조 숫자를 0부터 센다.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const rise = new IntersectionObserver(entries => entries.forEach(({isIntersecting, target}) => {
+    if (isIntersecting) { target.classList.add('risen'); rise.unobserve(target); }
+  }), {threshold: .2});
+  document.querySelectorAll('.case-grid article, .patents p, .quick a, .steps li').forEach(el => {
+    el.style.setProperty('--i', [...el.parentNode.children].indexOf(el));
+    el.classList.add('rise');
+    rise.observe(el);
+  });
+  const count = new IntersectionObserver(entries => entries.forEach(({isIntersecting, target}) => {
+    if (!isIntersecting) return;
+    count.unobserve(target);
+    // 영어 번역이 끝난 문구를 기준으로 세야 중간 숫자가 한국어로 남지 않는다
+    const start = () => {
+      if (document.documentElement.classList.contains('en-wait')) return requestAnimationFrame(start);
+      const text = target.textContent, t0 = performance.now();
+      const tick = now => {
+        const k = Math.min(1, (now - t0) / 1400), eased = 1 - (1 - k) ** 3;
+        target.textContent = text.replace(/\d+/g, n => Math.max(1, Math.round(n * eased)));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    start();
+  }), {threshold: .6});
+  document.querySelectorAll('#campaign b, .stat b').forEach(b => count.observe(b));
+}
