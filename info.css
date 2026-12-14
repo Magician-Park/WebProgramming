@@ -61,8 +61,12 @@
 .cert-grid figure:hover img{transform:translateY(-4px);box-shadow:0 12px 24px #10203a1f}
 .cert-grid figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:#3a4a6b}
 .cards{display:grid;gap:16px}
-.info .card{display:block;padding:26px 28px;border:1px solid #d9e2e5;border-radius:12px;background:none!important;transition:transform .2s,box-shadow .2s,border-color .2s}
+.info .card{display:block;padding:26px 28px;border:1px solid #d9e2e5;border-radius:12px;background:linear-gradient(var(--brand),var(--brand)) left/0 100% no-repeat white!important;transition:background-size .45s cubic-bezier(.4,0,.2,1),transform .2s,box-shadow .2s,border-color .2s}
+.info .card :is(h3,p,.card-ico){transition:color .2s}
 .info .card:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 12px 26px #10203a1a;border-color:var(--brand)}
+/* 필터 버튼처럼 마우스를 올리면 왼쪽부터 파랑이 차오르고 글자는 흰색으로 */
+@media(hover:hover){.info .card:hover{background-size:100% 100%!important}.info .card:hover :is(h3,p,.card-ico){color:white;transition-delay:.12s}}
+.info .card:focus-visible{background-size:100% 100%!important}.info .card:focus-visible :is(h3,p,.card-ico){color:white}
 .info .card h3{color:var(--navy);display:flex;align-items:center;gap:10px}
 .card-ico{flex:none;width:26px;height:26px;color:var(--brand)}
 .card-ico[viewBox="0 0 48 48"]{width:30px;height:30px}
