@@ -134,4 +134,5 @@ html{scroll-behavior:smooth}
 #navigation .glide{height:2px}
 #navigation.gliding .top::after,.subnav.gliding a::after{display:none}
 .field-tabs.gliding a[aria-current]{border-color:transparent}
+.gliding a{text-decoration:none!important} /* 본문 링크용 밑줄(info.css)이 파란 바와 겹치지 않게 */
 @media(max-width:1200px){#navigation .glide{display:none}}
