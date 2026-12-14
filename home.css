@@ -253,10 +253,9 @@ body:has(#apply[open]){overflow:hidden}
 
 /* 공법 패널: 왼쪽부터 하나씩 크게 띄우고, 자리 잡으면 배경을 한 번 밝히며 숫자를 강조(home.js가 .lit을 붙임) */
 .band .panel.rise{transform:translateY(60px) scale(.96)}
-.band .panel.rise.risen{transform:none;transition-duration:.9s;transition-delay:calc(var(--i,0)*.3s)}
-.panel.lit{animation:panel-lit 1.6s ease-out}
-/* 파란 숫자는 패널이 뜨는 동안 숨겼다가, 작게 페이드인하며 커진 뒤(0.7초) home.js가 카운트업 */
-@media (prefers-reduced-motion:no-preference){.band .panel:not(.lit) .stat b{opacity:0}}
-.panel.lit .stat b{animation:stat-in .7s cubic-bezier(.2,.7,.3,1.15)}
+.band .panel.rise.risen{transform:none;transition-duration:.514s;transition-delay:calc(var(--i,0)*.171s)}
+.panel.lit{animation:panel-lit 1.14s ease-out}
+.count-stats .panel:not(.lit) .stat b{opacity:0}
+.panel.lit .stat b{animation:stat-pop .4s cubic-bezier(.2,.7,.3,1.4)}
 @keyframes panel-lit{from{background:#1d4fb8b0}}
-@keyframes stat-in{from{opacity:0;transform:scale(.5)}}
+@keyframes stat-pop{from{transform:scale(.75);opacity:.4}}

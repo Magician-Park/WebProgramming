@@ -182,26 +182,45 @@ dialog.addEventListener('click', event => {
   controls.children[1].onclick = () => move(1);
 })();
 
-// 스크롤 효과: 강조 숫자를 0부터 센다(카드 등장은 shared.js).
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const count = new IntersectionObserver(entries => entries.forEach(({isIntersecting, target}) => {
-    if (!isIntersecting) return;
-    count.unobserve(target);
-    // 영어 번역이 끝난 문구를 기준으로 세야 중간 숫자가 한국어로 남지 않는다
-    const start = () => {
-      if (document.documentElement.classList.contains('en-wait') || target.closest('.rise')) return requestAnimationFrame(start);
+// 패널이 올라온 뒤 첫 카운트와 동시에 숫자를 공개한다.
+if (document.documentElement.classList.contains('count-stats')) {
+  const count = new IntersectionObserver(entries => {
+    let immediate = 0;
+    for (const {isIntersecting, target} of entries) {
+      if (!isIntersecting) continue;
+      count.unobserve(target);
       const panel = target.closest('.panel');
-      panel?.classList.add('lit');
-      // 공법 패널은 숫자가 1에서 페이드인하며 커진 뒤(home.css stat-in 0.7초) 세기 시작한다
-      const text = target.textContent, t0 = performance.now() + (panel ? 700 : 0);
-      const tick = now => {
-        const k = Math.min(1, Math.max(0, now - t0) / 1400), eased = 1 - (1 - k) ** 3;
-        target.textContent = text.replace(/\d+/g, n => Math.max(1, Math.round(n * eased)));
-        if (k < 1) requestAnimationFrame(tick);
+      // 처음부터 보이는 패널은 공통 등장 효과가 생략되므로 간격만 따로 준다.
+      const delay = panel && !panel.classList.contains('rise') ? immediate++ * 171 : 0;
+      const start = () => {
+        if (document.documentElement.classList.contains('en-wait') || target.closest('.rise')) {
+          requestAnimationFrame(start);
+          return;
+        }
+        const text = target.textContent;
+        const [first, last] = text.match(/\d+/g).map(Number);
+        const t0 = performance.now();
+        const tick = now => {
+          const progress = Math.min(1, Math.max(0, (now - t0) / (panel ? 786 : 1400)));
+          if (progress === 1) {
+            target.textContent = text;
+            return;
+          }
+          // 범위는 두 수의 간격을 유지하고, 1일은 소수 단위로 센다.
+          const value = panel
+            ? text.replace(/\d+/g, n => first === 1
+                ? (Math.floor(progress * 10) / 10).toFixed(1)
+                : Math.floor(first * progress) + (last ? Number(n) - first : 0))
+            : text.replace(/\d+/g, n => Math.max(1, Math.round(n * (1 - (1 - progress) ** 3))));
+          if (target.textContent !== value) target.textContent = value;
+          requestAnimationFrame(tick);
+        };
+        tick(t0);
+        panel?.classList.add('lit');
       };
-      tick(performance.now()); // 페이드인 첫 프레임부터 1로 보이게 바로 바꾼다
-    };
-    start();
-  }), {threshold: .6});
+      if (delay) setTimeout(start, delay);
+      else start();
+    }
+  }, {threshold: .6});
   document.querySelectorAll('#campaign b, .stat b').forEach(b => count.observe(b));
 }

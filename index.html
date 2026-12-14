@@ -10,11 +10,16 @@
 <link rel="stylesheet" href="style.css?v=69">
 <link rel="stylesheet" href="media.css?v=64">
 <link rel="stylesheet" href="info.css?v=64">
-<link rel="stylesheet" href="home.css?v=73">
+<link rel="stylesheet" href="home.css?v=74">
+<script>
+if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('count-stats');
+}
+</script>
 <script defer src="shared.js?v=74"></script>
 <script defer src="cases.js?v=65"></script>
 <script defer src="info.js?v=66"></script>
-<script defer src="home.js?v=70"></script>
+<script defer src="home.js?v=72"></script>
 </head>
 <body>
 <header></header>
