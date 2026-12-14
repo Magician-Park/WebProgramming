@@ -149,7 +149,7 @@ dialog.addEventListener('click', event => {
 
 })();
 
-// 자동 전환 없이 방문자가 분야를 선택한다.
+// 10초마다 다음 분야로 넘기고, 화살표로 직접 고를 수도 있다.
 (() => {
   const intro = document.querySelector('.intro-text');
   const title = intro.querySelector('h1');
@@ -178,8 +178,26 @@ dialog.addEventListener('click', event => {
       intro.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],300);
     }
   }
-  controls.children[0].onclick = () => move(-1);
-  controls.children[1].onclick = () => move(1);
+  // 배너에 마우스·키보드 포커스가 있거나 신청 창이 열려 있거나 탭이 숨겨지면 넘기지 않고,
+  // 화살표를 누르면 다시 10초를 센다. 동작 줄이기 설정이면 자동으로 넘기지 않는다.
+  const banner = document.querySelector('.intro');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (still || document.hidden) return;
+    timer = setTimeout(() => {
+      if (banner.matches(':hover, :focus-within') || document.querySelector('#apply[open]')) return schedule();
+      intro.setAttribute('aria-live', 'off'); // 자동 전환은 화면 읽기 프로그램이 매번 읽지 않게 한다
+      move(1);
+      schedule();
+    }, 10000);
+  }
+  const pick = step => { intro.setAttribute('aria-live', 'polite'); move(step); schedule(); };
+  controls.children[0].onclick = () => pick(-1);
+  controls.children[1].onclick = () => pick(1);
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
 })();
 
 // 패널이 올라온 뒤 첫 카운트와 동시에 숫자를 공개한다.
