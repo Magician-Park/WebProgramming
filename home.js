@@ -149,7 +149,7 @@ dialog.addEventListener('click', event => {
 
 })();
 
-// 10초마다 다음 분야로 넘기고, 화살표로 직접 고를 수도 있다.
+// 3초마다 왼쪽으로 넘겨 다음 분야를 보여 주고, 화살표로 직접 고를 수도 있다.
 (() => {
   const intro = document.querySelector('.intro-text');
   const title = intro.querySelector('h1');
@@ -166,7 +166,19 @@ dialog.addEventListener('click', event => {
   function move(step) {
     index = (index + step + slides.length) % slides.length;
     const [image, category, heading, copy, action, target] = slides[index];
-    document.querySelector('.city').style.backgroundImage = image ? 'url(' + image + ')' : '';
+    const city = document.querySelector('.city:not(.leaving)');
+    const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 지금 배경을 복제해 밀어내고 새 배경을 반대쪽에서 들여온다(다음은 왼쪽으로, 이전은 오른쪽으로).
+    document.querySelectorAll('.city.leaving').forEach(old => old.remove());
+    if (motion) {
+      const old = city.cloneNode();
+      old.classList.add('leaving');
+      city.before(old);
+      const slide = {duration: 600, easing: 'cubic-bezier(.4,0,.2,1)'};
+      old.animate([{transform: 'none'}, {transform: `translateX(${-step * 100}%)`}], slide).onfinish = () => old.remove();
+      city.animate([{transform: `translateX(${step * 100}%)`}, {transform: 'none'}], slide);
+    }
+    city.style.backgroundImage = image ? 'url(' + image + ')' : '';
     label.textContent = category;
     title.innerHTML = heading;
     description.textContent = copy;
@@ -174,12 +186,12 @@ dialog.addEventListener('click', event => {
     link.href = target;
     controls.querySelector('span').textContent = String(index + 1).padStart(2, '0');
     controls.style.setProperty('--progress', (index + 1) / slides.length * 100 + '%');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      intro.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],300);
+    if (motion) {
+      intro.animate([{opacity:0,transform:`translateX(${step * 60}px)`},{opacity:1,transform:'none'}],{duration:500,delay:150,easing:'ease-out',fill:'backwards'});
     }
   }
   // 배너에 마우스·키보드 포커스가 있거나 신청 창이 열려 있거나 탭이 숨겨지면 넘기지 않고,
-  // 화살표를 누르면 다시 10초를 센다. 동작 줄이기 설정이면 자동으로 넘기지 않는다.
+  // 화살표를 누르면 다시 3초를 센다. 동작 줄이기 설정이면 자동으로 넘기지 않는다.
   const banner = document.querySelector('.intro');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer;
@@ -191,7 +203,7 @@ dialog.addEventListener('click', event => {
       intro.setAttribute('aria-live', 'off'); // 자동 전환은 화면 읽기 프로그램이 매번 읽지 않게 한다
       move(1);
       schedule();
-    }, 10000);
+    }, 3000);
   }
   const pick = step => { intro.setAttribute('aria-live', 'polite'); move(step); schedule(); };
   controls.children[0].onclick = () => pick(-1);
