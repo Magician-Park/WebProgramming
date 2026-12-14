@@ -222,5 +222,9 @@ if (document.documentElement.classList.contains('count-stats')) {
       else start();
     }
   }, {threshold: .6});
-  document.querySelectorAll('#campaign b, .stat b').forEach(b => count.observe(b));
+  // 영어 번역이 배너 제목을 통째로 바꾸며 <b>를 새로 만들므로, 번역이 끝난 뒤의 요소를 지켜본다.
+  const watch = () => document.documentElement.classList.contains('en-wait')
+    ? requestAnimationFrame(watch)
+    : document.querySelectorAll('#campaign b, .stat b').forEach(b => count.observe(b));
+  watch();
 }
