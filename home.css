@@ -255,8 +255,8 @@ body:has(#apply[open]){overflow:hidden}
 .band .panel.rise{transform:translateY(60px) scale(.96)}
 .band .panel.rise.risen{transform:none;transition-duration:.9s;transition-delay:calc(var(--i,0)*.3s)}
 .panel.lit{animation:panel-lit 1.6s ease-out}
-/* 파란 숫자는 패널이 뜨는 동안 숨겼다가, 카운트업(1.4초)과 같은 길이로 페이드인 */
+/* 파란 숫자는 패널이 뜨는 동안 숨겼다가, 작게 페이드인하며 커진 뒤(0.7초) home.js가 카운트업 */
 @media (prefers-reduced-motion:no-preference){.band .panel:not(.lit) .stat b{opacity:0}}
-.panel.lit .stat b{animation:stat-in 1.4s cubic-bezier(.2,.7,.2,1)}
+.panel.lit .stat b{animation:stat-in .7s cubic-bezier(.2,.7,.3,1.15)}
 @keyframes panel-lit{from{background:#1d4fb8b0}}
-@keyframes stat-in{from{opacity:0;transform:translateY(16px) scale(.92)}}
+@keyframes stat-in{from{opacity:0;transform:scale(.5)}}

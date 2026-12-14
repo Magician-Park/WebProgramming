@@ -190,14 +190,16 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // 영어 번역이 끝난 문구를 기준으로 세야 중간 숫자가 한국어로 남지 않는다
     const start = () => {
       if (document.documentElement.classList.contains('en-wait') || target.closest('.rise')) return requestAnimationFrame(start);
-      target.closest('.panel')?.classList.add('lit');
-      const text = target.textContent, t0 = performance.now();
+      const panel = target.closest('.panel');
+      panel?.classList.add('lit');
+      // 공법 패널은 숫자가 1에서 페이드인하며 커진 뒤(home.css stat-in 0.7초) 세기 시작한다
+      const text = target.textContent, t0 = performance.now() + (panel ? 700 : 0);
       const tick = now => {
-        const k = Math.min(1, (now - t0) / 1400), eased = 1 - (1 - k) ** 3;
+        const k = Math.min(1, Math.max(0, now - t0) / 1400), eased = 1 - (1 - k) ** 3;
         target.textContent = text.replace(/\d+/g, n => Math.max(1, Math.round(n * eased)));
         if (k < 1) requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      tick(performance.now()); // 페이드인 첫 프레임부터 1로 보이게 바로 바꾼다
     };
     start();
   }), {threshold: .6});
