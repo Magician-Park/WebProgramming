@@ -103,7 +103,7 @@
   for (const button of filters) {
     button.addEventListener('click', () => {
       for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
-      for (const row of rows) row.hidden = button !== filters[0] && row.dataset.group !== button.textContent;
+      for (const row of rows) row.hidden = button !== filters[0] && row.dataset.group !== button.dataset.group; // 영어 화면에서도 맞도록 글자 대신 data-group으로 비교
     });
   }
 })();
