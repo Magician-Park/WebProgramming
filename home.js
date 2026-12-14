@@ -182,16 +182,8 @@ dialog.addEventListener('click', event => {
   controls.children[1].onclick = () => move(1);
 })();
 
-// 스크롤 효과: 화면에 들어오면 카드를 왼쪽부터 차례로 올리고, 강조 숫자를 0부터 센다.
+// 스크롤 효과: 강조 숫자를 0부터 센다(카드 등장은 shared.js).
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const rise = new IntersectionObserver(entries => entries.forEach(({isIntersecting, target}) => {
-    if (isIntersecting) { target.classList.add('risen'); rise.unobserve(target); }
-  }), {threshold: .2});
-  document.querySelectorAll('.case-grid article, .patents p, .quick a, .steps li').forEach(el => {
-    el.style.setProperty('--i', [...el.parentNode.children].indexOf(el));
-    el.classList.add('rise');
-    rise.observe(el);
-  });
   const count = new IntersectionObserver(entries => entries.forEach(({isIntersecting, target}) => {
     if (!isIntersecting) return;
     count.unobserve(target);

@@ -250,7 +250,3 @@ body:has(#apply[open]){overflow:hidden}
 .fields a:is(:hover,:focus-visible) span{background-size:100% 2px}
 /* 메인 흰 바탕 구역 제목: 펜테크 파랑 */
 .heading h2,.showcase h2,.finale-head h2,.apply-head h2{color:var(--brand)}
-
-/* 스크롤 등장: home.js가 .rise를 붙이고 화면에 들어오면 .risen으로 올린다(--i는 형제 순서) */
-.rise{opacity:0;transform:translateY(40px)}
-.rise.risen{opacity:1;transform:none;transition:opacity .7s ease calc(var(--i)*.15s),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.15s)}

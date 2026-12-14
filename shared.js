@@ -131,3 +131,33 @@ if (lang === 'en') {
     document.documentElement.classList.remove('en-wait');
   });
 }
+
+// 스크롤 등장: 카드·목록이 화면에 들어오면 아래에서 올라온다. 같이 들어온 것끼리 왼쪽부터 차례로.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventListener('DOMContentLoaded', () => {
+  const RISE = ['.case-grid article', '.patents p', '.quick a', '.steps li', '.cert-grid figure', '.cards .card',
+    '.esg-row', '.esg-list li', '.esg-circles li', '.co-row', '.ceo-gallery > *', '.vs-cards li', '.hist-year',
+    'section.case', '.spec-features li', '.spec-steps li', '.spec-checks li', '.spec-files .file',
+    '.press-card', '.film-card', '.rg-defects li', '.rg-cases', '.questions details'].join();
+  const seen = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).map(e => e.target)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+      .forEach((el, k) => { el.style.setProperty('--i', Math.min(k, 5)); el.classList.add('risen'); seen.unobserve(el); });
+  }, {threshold: .15});
+  // 다 올라오면 클래스를 떼어 카드 자체의 hover 전환이 그대로 동작하게 한다
+  document.addEventListener('transitionend', e => {
+    if (e.propertyName === 'opacity' && e.target.classList.contains('risen')) { e.target.classList.remove('rise', 'risen'); e.target.style.removeProperty('--i'); }
+  });
+  const hide = (el, first) => {
+    const box = el.getBoundingClientRect();
+    // 처음부터 화면에 보이는 카드는 숨겼다 다시 띄우지 않는다(깜빡임 방지)
+    if (first && box.height && box.top < innerHeight && box.bottom > 0) return;
+    el.classList.add('rise'); seen.observe(el);
+  };
+  document.querySelectorAll(RISE).forEach(el => hide(el, true));
+  // 탭·페이지를 바꿔 새로 그린 카드도 올린다
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType !== 1) return;
+    if (n.matches(RISE)) hide(n);
+    n.querySelectorAll(RISE).forEach(el => hide(el));
+  }))).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+});

@@ -122,3 +122,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* 견적문의 개인정보 동의: 두 번째 줄 안내 */
+
+/* 스크롤 등장: shared.js가 .rise를 붙이고 화면에 들어오면 .risen으로 올린 뒤 둘 다 뗀다(--i는 함께 들어온 순서) */
+.rise{opacity:0;transform:translateY(40px)}
+.rise.risen{opacity:1;transform:none;transition:opacity .7s ease calc(var(--i,0)*.12s),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*.12s)}
