@@ -1,7 +1,8 @@
 .info{color:var(--navy);word-break:keep-all;overflow-wrap:anywhere}
 .info-cover{background:linear-gradient(90deg,#061c30dc,#0b203d38),url(facade.jpg) center 48%/cover;color:white;padding:clamp(60px,7vw,110px) 0}
 .partner .info-cover{background-image:linear-gradient(90deg,#041929d9,#112c4038),url(interior.jpg)}
-.contact .info-cover{background-image:linear-gradient(90deg,#041929df,#112c4044),url(skyline.jpg)}
+.contact .info-cover{background-image:linear-gradient(90deg,#041929df,#112c4044),url(contact-cover.webp)} /* 펜테크 원본 사이트 협력기업 배경 사진 */
+:is(.news,.press) .info-cover{background-image:linear-gradient(90deg,#041929e6,#112c4033),url(news-cover.webp)} /* 펜테크 원본 사이트 소식 배경 사진(휴대폰 속 유튜브) */
 .info-cover span{font:700 13px Arial;letter-spacing:.16em;color:#a9c4ff}
 .info-cover h1{font-size:clamp(36px,5vw,74px);line-height:1.17;letter-spacing:-.055em;margin:20px 0 32px}
 .info-cover a{color:white;border-bottom:1px solid #ffffff80;padding-bottom:5px}

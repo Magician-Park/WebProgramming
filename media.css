@@ -127,3 +127,9 @@
  .rg-photos,.rg-tech{grid-template-columns:1fr}
  .rg-steps{grid-template-columns:repeat(2,1fr)}
 }
+/* 시공 사례(영상)·공법 안내 머리 배너: 펜테크 원본 사이트 시공사례(롤러 도포)·기술공법(스프레이 도포) 배경 */
+.video-cover{background:linear-gradient(90deg,#041929e6,#112c4033),url(video-cover.webp) center 60%/cover;color:white;padding:clamp(60px,7vw,110px) 0}
+.method-cover{background-image:linear-gradient(90deg,#041929e6,#112c4033),url(method-cover.webp)}
+.video-cover small{font-size:15px;font-weight:700;letter-spacing:.04em;color:#a9c4ff}
+.video-cover h1{font-size:clamp(36px,5vw,74px);line-height:1.17;letter-spacing:-.055em;margin:16px 0 0}
+.video-cover+.field-page{padding-top:clamp(36px,4vw,64px)}

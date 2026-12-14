@@ -364,6 +364,7 @@ window.EN = {
 "지붕 견적 문의하기": "Request a roof quote",
 "옥상남TV": "Roofman TV",
 "시공 영상": "Project Videos",
+"시공 사례(영상)": "Projects (Videos)",
 "시공 영상 분류": "Video categories",
 "전체 <small>46</small>": "All <small>46</small>",
 "지붕방수 <small>17</small>": "Roof Waterproofing <small>17</small>",
