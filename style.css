@@ -126,3 +126,12 @@ html{scroll-behavior:smooth}
 /* 스크롤 등장: shared.js가 .rise를 붙이고 화면에 들어오면 .risen으로 올린 뒤 둘 다 뗀다(--i는 함께 들어온 순서) */
 .rise{opacity:0;transform:translateY(40px)}
 .rise.risen{opacity:1;transform:none;transition:opacity .7s ease calc(var(--i,0)*.12s),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*.12s)}
+/* 탭 아래 파란 바 하나가 선택·마우스를 따라 미끄러진다(shared.js의 glide). 탭마다 있던 밑줄은 숨긴다. */
+.gliding{position:relative}
+.glide{position:absolute;left:0;top:0;height:3px;background:var(--brand);pointer-events:none;opacity:0}
+.glide.ready{transition:transform .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1),opacity .2s}
+.subnav .glide{margin-top:1px}
+#navigation .glide{height:2px}
+#navigation.gliding .top::after,.subnav.gliding a::after{display:none}
+.field-tabs.gliding a[aria-current]{border-color:transparent}
+@media(max-width:1200px){#navigation .glide{display:none}}

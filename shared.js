@@ -189,3 +189,36 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventLi
     }, 40);
   });
 });
+
+// 탭 아래 파란 바: 바 하나를 두고, 선택이 바뀌거나 마우스·키보드로 다른 탭에 가면 그 자리로 미끄러지게 옮긴다.
+// 상단 메뉴, 하위 페이지 탭(.subnav), 분야 탭(.field-tabs)에 쓴다. 탭 내용이 나중에 그려져도 다시 붙는다.
+function glide(nav, current, itemOf) {
+  const bar = document.createElement('i');
+  bar.className = 'glide';
+  bar.setAttribute('aria-hidden', 'true');
+  nav.classList.add('gliding');
+  let hover = null;
+  const place = () => {
+    if (!bar.isConnected) nav.append(bar);
+    const el = hover || nav.querySelector(current);
+    if (!el || !el.offsetWidth) { bar.style.opacity = 0; return; }
+    if (bar.style.opacity !== '1') bar.classList.remove('ready'); // 숨어 있다가 나타날 때는 미끄러지지 않고 그 자리에서 나타난다
+    const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect();
+    bar.style.width = r.width + 'px';
+    bar.style.transform = `translate(${r.left - n.left + nav.scrollLeft}px,${r.bottom - n.top - bar.offsetHeight}px)`;
+    bar.style.opacity = 1;
+    bar.offsetWidth;
+    bar.classList.add('ready');
+  };
+  nav.addEventListener('pointerover', e => { const el = itemOf(e.target); if (el && el !== hover) { hover = el; place(); } });
+  nav.addEventListener('pointerleave', () => { hover = null; place(); });
+  nav.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { hover = itemOf(e.target); place(); } });
+  nav.addEventListener('focusout', () => { hover = null; place(); });
+  new MutationObserver(place).observe(nav, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-current'] });
+  new ResizeObserver(place).observe(nav);
+  document.fonts?.ready.then(place);
+  place();
+}
+const mainMenu = document.querySelector('#navigation');
+if (mainMenu) glide(mainMenu, '.top[aria-current]', t => t.closest('.menu')?.querySelector('.top'));
+document.querySelectorAll('.subnav, .field-tabs').forEach(nav => glide(nav, 'a[aria-current]', t => t.closest('a')));

@@ -237,7 +237,7 @@ body:has(#apply[open]){overflow:hidden}
 /* 화살표를 뺀 자리: 글자 버튼과 움직임 */
 .slide-nav button{transition:background .2s,color .2s,transform .18s}
 .slide-nav button:is(:hover,:focus-visible){transform:translateY(-2px)}
-.case-controls button{width:auto;min-width:38px;padding:0 12px;border-radius:20px;font:600 14px Pretendard,"Apple SD Gothic Neo",sans-serif;transition:background .2s,transform .18s}
+.case-controls button{transition:background .2s,transform .18s}
 .case-controls button:is(:hover,:focus-visible){transform:translateY(-2px)}
 .explore{transition:background .2s,transform .18s,box-shadow .18s}
 .explore:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 10px 24px #00000040}

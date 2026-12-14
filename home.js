@@ -190,26 +190,34 @@ dialog.addEventListener('click', event => {
       intro.animate([{opacity:0,transform:`translateX(${step * 60}px)`},{opacity:1,transform:'none'}],{duration:500,delay:150,easing:'ease-out',fill:'backwards'});
     }
   }
-  // 배너에 마우스·키보드 포커스가 있거나 신청 창이 열려 있거나 탭이 숨겨지면 넘기지 않고,
-  // 화살표를 누르면 다시 4초를 센다. 동작 줄이기 설정이면 자동으로 넘기지 않는다.
+  // 배너에 마우스나 키보드 포커스가 있거나 신청 창이 열려 있거나 탭이 숨겨지면 넘기지 않고,
+  // 화살표를 누르면 다시 4초를 센다. 재생/일시정지 버튼으로 자동 전환을 끄고 켠다(동작 줄이기 설정이면 꺼진 채 시작).
   const banner = document.querySelector('.intro');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [back, forward, toggle] = controls.querySelectorAll('button');
+  let automatic = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer;
   function schedule() {
     clearTimeout(timer);
-    if (still || document.hidden) return;
+    if (!automatic || document.hidden) return;
     timer = setTimeout(() => {
-      if (banner.matches(':hover, :focus-within') || document.querySelector('#apply[open]')) return schedule();
+      // 마우스로 누른 버튼에 남은 포커스는 빼고, 키보드 포커스(:focus-visible)만 멈춤으로 본다
+      if (banner.matches(':hover') || banner.querySelector(':focus-visible') || document.querySelector('#apply[open]')) return schedule();
       intro.setAttribute('aria-live', 'off'); // 자동 전환은 화면 읽기 프로그램이 매번 읽지 않게 한다
       move(1);
       schedule();
     }, 4000);
   }
+  function updateToggle() {
+    toggle.setAttribute('aria-label', automatic ? '자동 전환 일시정지' : '자동 전환 시작');
+    toggle.querySelector('path').setAttribute('d', automatic ? 'M8 5v14M16 5v14' : 'M7 4v16l12-8z');
+    schedule();
+  }
   const pick = step => { intro.setAttribute('aria-live', 'polite'); move(step); schedule(); };
-  controls.children[0].onclick = () => pick(-1);
-  controls.children[1].onclick = () => pick(1);
+  back.onclick = () => pick(-1);
+  forward.onclick = () => pick(1);
+  toggle.onclick = () => { automatic = !automatic; updateToggle(); };
   document.addEventListener('visibilitychange', schedule);
-  schedule();
+  updateToggle();
 })();
 
 // 패널이 올라온 뒤 첫 카운트와 동시에 숫자를 공개한다.
