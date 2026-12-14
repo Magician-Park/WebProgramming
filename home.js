@@ -189,7 +189,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     count.unobserve(target);
     // 영어 번역이 끝난 문구를 기준으로 세야 중간 숫자가 한국어로 남지 않는다
     const start = () => {
-      if (document.documentElement.classList.contains('en-wait')) return requestAnimationFrame(start);
+      if (document.documentElement.classList.contains('en-wait') || target.closest('.rise')) return requestAnimationFrame(start);
+      target.closest('.panel')?.classList.add('lit');
       const text = target.textContent, t0 = performance.now();
       const tick = now => {
         const k = Math.min(1, (now - t0) / 1400), eased = 1 - (1 - k) ** 3;
