@@ -149,7 +149,7 @@ dialog.addEventListener('click', event => {
 
 })();
 
-// 3초마다 왼쪽으로 넘겨 다음 분야를 보여 주고, 화살표로 직접 고를 수도 있다.
+// 4초마다 왼쪽으로 넘겨 다음 분야를 보여 주고, 화살표로 직접 고를 수도 있다.
 (() => {
   const intro = document.querySelector('.intro-text');
   const title = intro.querySelector('h1');
@@ -191,7 +191,7 @@ dialog.addEventListener('click', event => {
     }
   }
   // 배너에 마우스·키보드 포커스가 있거나 신청 창이 열려 있거나 탭이 숨겨지면 넘기지 않고,
-  // 화살표를 누르면 다시 3초를 센다. 동작 줄이기 설정이면 자동으로 넘기지 않는다.
+  // 화살표를 누르면 다시 4초를 센다. 동작 줄이기 설정이면 자동으로 넘기지 않는다.
   const banner = document.querySelector('.intro');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer;
@@ -203,7 +203,7 @@ dialog.addEventListener('click', event => {
       intro.setAttribute('aria-live', 'off'); // 자동 전환은 화면 읽기 프로그램이 매번 읽지 않게 한다
       move(1);
       schedule();
-    }, 3000);
+    }, 4000);
   }
   const pick = step => { intro.setAttribute('aria-live', 'polite'); move(step); schedule(); };
   controls.children[0].onclick = () => pick(-1);
