@@ -132,4 +132,5 @@
 .method-cover{background-image:linear-gradient(90deg,#041929e6,#112c4033),url(method-cover.webp)}
 .video-cover small{font-size:15px;font-weight:700;letter-spacing:.04em;color:#a9c4ff}
 .video-cover h1{font-size:clamp(36px,5vw,74px);line-height:1.17;letter-spacing:-.055em;margin:16px 0 0}
+.video-cover p{margin:18px 0 0;color:#f1f5fc;font-size:clamp(15px,1.3vw,18px);font-weight:500;line-height:1.6;text-shadow:0 1px 8px #0009}
 .video-cover+.field-page{padding-top:clamp(36px,4vw,64px)}

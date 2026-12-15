@@ -8,7 +8,7 @@
   const keys = Object.keys(groups);
   const filtered = key => films.filter(f => key === 'all' || f[1] === key);
   // 상단 메뉴의 공법별 주소(method.html#roofguard 등)를 해당 탭과 글로 연결한다.
-  const anchors = {'루프가드':'roofguard','월터가드':'wallguard','펜터가드':'penterguard','로드가드':'roadguard','폴리우레아':'polyurea'};
+  const anchors = {'루프가드':'roofguard','월터가드':'wallguard','펜터가드':'penterguard','로드가드':'roadguard','폴리우레아':'polyurea','드론 · AI 균열 진단':'aireka'};
   const picks = {
     roof:['7xTBTR9cNz8','D3QtLHcFpRU','wRLu0gqleZE'],
     wall:['ntsHWE8hDDk','ACqCK0UZCUY','RK4e4IPsM9w'],

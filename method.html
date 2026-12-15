@@ -7,14 +7,14 @@
 <link rel="icon" type="image/png" href="favicon.png?v=1">
 <link rel="apple-touch-icon" href="favicon.png?v=1">
   <link rel="stylesheet" href="style.css?v=72">
-  <link rel="stylesheet" href="media.css?v=65">
-  <script defer src="shared.js?v=76"></script>
+  <link rel="stylesheet" href="media.css?v=67">
+  <script defer src="shared.js?v=78"></script>
   <script defer src="cases.js?v=65"></script>
-  <script defer src="media.js?v=64"></script>
+  <script defer src="media.js?v=71"></script>
 </head>
 <body>
 <header></header>
-<div class="video-cover method-cover"><div class="wrap"><small>TECHNOLOGY</small><h1>공법 안내</h1></div></div>
+<div class="video-cover method-cover"><div class="wrap"><small>TECHNOLOGY</small><h1>공법 안내</h1><p>지붕·외벽·바닥 부위별 펜테크 공법과 드론·AI 진단 에어레카를 공정과 사례로 소개합니다.</p></div></div>
 <main class="wrap field-page" data-page="method">
   <div class="field-tabs" aria-label="공법 안내 분류"></div>
   <div class="field-body">
@@ -264,6 +264,39 @@
     <h3>관련 특허</h3>
     <ul class="rg-patents"><li><span>제10-1924227호</span>바닥재 시공방법 및 바닥재</li><li><span>제10-2485610호</span>내마모성 및 차열성 미끄럼방지 포장재</li></ul>
     <a class="rg-link" href="cert.html">특허 및 인증 전체 보기</a>
+  </section>
+</template>
+<template id="aireka-detail">
+  <header class="rg-head">
+    <div><h2>에어레카 <small>AIREKA</small></h2><p>드론 촬영 · AI 균열 분석 · 시공 전·후 검증 플랫폼</p></div>
+  </header>
+  <p class="rg-lead">드론으로 촬영한 아파트 외벽 이미지를 AI가 분석해 균열·박리 등 하자 의심 부위를 찾고, 결과를 정량 데이터와 진단 보고서로 남깁니다. 펜테크가 AI 기업 ㈜넥스비전랩과 공동 개발했습니다.</p>
+
+  <section class="rg-block rg-split">
+    <div>
+      <h3>눈으로 하던 외벽 점검을 <em>데이터</em>로 바꿉니다</h3>
+      <p>고층 외벽은 직접 다가가기 어렵고 육안 점검은 정확하지 않아, 누수나 균열이 생겨도 원인을 밝히기 어려웠습니다. 그래서 시공업체와 공사 범위·비용을 두고 의견 차이가 되풀이됐습니다.</p>
+      <ul><li>AI가 균열의 위치·폭·길이·면적·좌표를 분석합니다.</li><li>표준 양식의 진단 보고서를 자동으로 작성합니다.</li><li>3D 건물 화면에서 동·층·세대별로 결과를 보고, 균열마다 외벽 원본 사진을 열어 볼 수 있습니다.</li></ul>
+    </div>
+    <img src="img/wall/ai.webp" width="614" height="345" loading="lazy" alt="드론이 아파트 외벽을 촬영하며 균열을 분석하는 장면">
+  </section>
+
+  <section class="rg-block">
+    <h3>외벽 재도장 공사를 3단계로 점검합니다</h3>
+    <p>같은 기준으로 세 번 촬영하고 기록해, 보수가 빠진 곳이 없는지와 시공 결과를 확인합니다.</p>
+    <ol class="rg-defects"><li><b>공사 전</b><span>Before</span><p>드론으로 찍은 외벽 이미지를 AI가 분석해 균열의 위치·폭·길이·면적을 파악합니다.</p></li><li><b>균열보수 후</b><span>After Repair</span><p>퍼티 등 균열보수를 마친 뒤 도장 전에 다시 촬영해 보수가 빠진 곳을 찾습니다.</p></li><li><b>준공 후</b><span>Completion</span><p>도장까지 마친 외벽을 촬영해 기록으로 남깁니다.</p></li></ol>
+    <p>AI 분석 결과는 촬영 조건에 따라 달라질 수 있어, 필요하면 전문가 검토와 현장 확인을 함께 합니다.</p>
+  </section>
+
+  <section class="rg-block">
+    <h3>관리 현장에서 이렇게 씁니다</h3>
+    <div class="rg-tech"><article><h4>입주민 설명과 협의</h4><ul><li>시공 전·후를 같은 기준으로 비교해 설명이 쉬워집니다.</li><li>장기수선계획 검토와 하자 협의에 근거 자료로 씁니다.</li></ul></article><article><h4>보수 범위와 품질 확인</h4><ul><li>진단 데이터로 보수 범위를 정해 과잉·누락을 막습니다.</li><li>월터가드 등 펜테크 시공 기술과 연계해 시공 품질을 확인합니다.</li></ul></article><article><h4>쌓이는 유지관리 이력</h4><ul><li>균열이 생긴 시점과 진행 정도를 데이터로 관리합니다.</li><li>시공 업체·자재, 다음 보수 시점까지 이력으로 남깁니다.</li></ul></article></div>
+  </section>
+
+  <section class="rg-block">
+    <h3>에어레카가 걸어온 길</h3>
+    <ol class="rg-defects"><li><b>2025.07</b><span>MOU</span><p>산학협력 업무협약을 맺었습니다.</p></li><li><b>2025.12</b><span>Launch</span><p>광명 기술 발표회에서 처음 공개하고, 인천의 공동주택 단지에서 첫 현장을 시작했습니다.</p></li><li><b>2026.06</b><span>Patent</span><p>‘건축물 외관 검사 시스템’ 특허를 등록했습니다. 넥스비전랩·상명대학교·인하대학교 연구진이 공동 개발에 참여했습니다.</p></li><li><b>2026.09</b><span>Award</span><p>2026 대한민국 AI 산업대상 AI 기반 유지관리 부문 대상을 받았습니다.</p></li><li><b>2026.10</b><span>Contracts</span><p>수도권·부산·경남·충청과 베트남 등 국내외 20개 현장, 약 2만5000세대 규모의 계약을 확보했습니다.</p></li><li><b>2026.11</b><span>Official Launch</span><p>11월 19일 넥스비전랩과 에어레카를 공식 출범했습니다.</p></li></ol>
+    <a class="rg-link" href="index.html#project">에어레카 프로젝트 50 보기</a>
   </section>
 </template>
 <template id="polyurea-detail">
