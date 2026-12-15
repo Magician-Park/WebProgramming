@@ -52,6 +52,8 @@
  .field-pair ul{margin-top:16px}
 }
 /* 루프가드 상세 (method.html#roofguard) */
+/* 탭의 첫 공법으로 이동할 때 위쪽 탭 줄까지 보이게 */
+.rg:first-child{scroll-margin-top:100px}
 .rg{padding:10px 0 40px;border-bottom:1px solid #c0cece;margin-bottom:30px;color:var(--navy)}
 .rg-head{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .rg-head img{width:clamp(110px,11vw,150px);height:auto}
@@ -80,6 +82,11 @@
 .rg-terms dd{margin:0;color:#3a4a6b}
 .rg-link{display:inline-block;margin-top:24px;font-weight:700;color:var(--brand);background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;transition:background-size .25s}
 .rg-link:is(:hover,:focus-visible){background-size:100% 2px}
+/* 에어레카(검사) 보기: 커서를 올리면 파랑이 왼쪽부터 100%까지 차오르는 알약 버튼 */
+.rg-link.rg-btn{padding:12px 24px;border:1px solid var(--brand);border-radius:30px;background:linear-gradient(var(--brand),var(--brand)) left/0 100% no-repeat white;transition:background-size .4s cubic-bezier(.4,0,.2,1),color .2s}
+.rg-link.rg-btn:hover{background-size:0 100%}
+@media(hover:hover){.rg-link.rg-btn:hover{background-size:100% 100%;color:white;transition-delay:0s,.12s}}
+.rg-link.rg-btn:focus-visible{background-size:100% 100%;color:white}
 .rg-scroll{overflow-x:auto}
 .rg-table{width:100%;min-width:520px;border-collapse:collapse;font-size:16px;margin-top:20px}
 .rg-table caption{text-align:left;font-weight:700;margin-bottom:10px}
