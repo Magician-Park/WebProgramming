@@ -125,26 +125,14 @@ function openApply(url, caseId) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-function closeApply() {
-  if (dialog.classList.contains('closing')) return;
-  dialog.classList.add('closing');
-  setTimeout(() => {
-    dialog.close();
-    dialog.classList.remove('closing');
-    form.reset();
-  }, still ? 0 : 280);
-}
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
-  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  // 위쪽 메뉴(시공문의 → 견적문의)는 창 대신 견적문의 페이지로 이동한다
+  if (!link || link.closest('#navigation') || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const url = new URL(link.href);
   if (!url.pathname.endsWith('/contact.html') || url.hash !== '#form') return;
   event.preventDefault();
   openApply(url, link.dataset.case);
-});
-dialog.addEventListener('cancel', event => { event.preventDefault(); closeApply(); });
-dialog.addEventListener('click', event => {
-  if (event.target === dialog || event.target.closest('[data-close]')) closeApply();
 });
 
 })();

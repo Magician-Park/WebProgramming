@@ -1,6 +1,45 @@
+// 견적 신청 옆 창(#apply): 첫 화면은 index.html에 있고, 견적문의 페이지는 머리글 '견적 문의'가
+// 같은 페이지 주소라 반응이 없으므로 페이지 양식을 복제해 같은 창을 만든다. 여는 일은 각 페이지가, 닫는 일은 여기서 한다.
 (() => {
-  const form = document.querySelector('.info form');
-  if (!form) return;
+  const pageForm = document.querySelector('#form form');
+  const quote = document.querySelector('.actions .quote');
+  if (!pageForm || !quote || document.querySelector('#apply')) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'apply';
+  dialog.className = 'info';
+  dialog.setAttribute('aria-labelledby', 'apply-dialog-title');
+  dialog.innerHTML = `<div class="apply-panel"><div class="apply-head">
+<div><span>APPLY</span><h2 id="apply-dialog-title">시공 견적 신청</h2><p>별표(*)는 필수 항목입니다.</p></div>
+<button type="button" class="apply-close" data-close aria-label="신청 창 닫기">×</button></div></div>`;
+  dialog.firstChild.append(pageForm.cloneNode(true));
+  document.body.append(dialog);
+  quote.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+})();
+(() => {
+  const dialog = document.querySelector('#apply');
+  if (!dialog) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function closeApply() {
+    if (dialog.classList.contains('closing')) return;
+    dialog.classList.add('closing');
+    setTimeout(() => {
+      dialog.close();
+      dialog.classList.remove('closing');
+      dialog.querySelector('form').reset();
+    }, still ? 0 : 280);
+  }
+  dialog.addEventListener('cancel', event => { event.preventDefault(); closeApply(); });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || event.target.closest('[data-close]')) closeApply();
+  });
+})();
+
+for (const form of document.querySelectorAll('.info form')) {
   const params = new URLSearchParams(location.search);
   for (const select of form.querySelectorAll('select')) {
     const choice = params.get(select.name);
@@ -9,7 +48,7 @@
   const submit = form.querySelector('button');
   const status = form.querySelector('[role=status]');
   const { type, part, message } = form.elements;
-  const title = document.querySelector('#apply-title');
+  const title = form.closest('dialog, section').querySelector('h2');
   const options = {
     quote: ['시공 견적 신청', message.placeholder],
     partner: ['협약 문의', '활동 지역과 관심 있는 공법을 알려주세요.'],
@@ -57,7 +96,7 @@
   function check(field) {
     const message = validate(field);
     const error = field.closest('label').querySelector('small');
-    error.id = field.name + '-error';
+    error.id = field.name + '-error' + (form.closest('dialog') ? '-apply' : '');
     error.textContent = message;
     field.setAttribute('aria-describedby', error.id);
     field.setAttribute('aria-invalid', String(Boolean(message)));
@@ -92,7 +131,7 @@
     }
   });
   submit.disabled = false;
-})();
+}
 
 (() => {
   const filters = document.querySelectorAll('.questions button');

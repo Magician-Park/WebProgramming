@@ -108,3 +108,23 @@
 .info .privacy-box p{margin:0 0 12px;font-size:14px;line-height:1.7;color:#3a4a6b}
 .info .privacy-box b{display:block;min-width:0;margin-top:4px;color:var(--navy)}
 .privacy-box:focus-visible{outline:2px solid var(--brand)}
+/* 견적 신청 창(첫 화면·견적문의 페이지 공용): 오른쪽에서 밀려 나와 페이지를 덮는다 */
+#apply{margin:0 0 0 auto;width:min(720px,100%);max-width:none;height:100%;max-height:none;padding:0;border:0;overflow-y:auto;box-shadow:-20px 0 60px #00000066}
+#apply[open]{animation:apply-in .38s cubic-bezier(.2,.8,.2,1)}
+#apply::backdrop{background:#06121fb8;animation:fade .38s}
+#apply.closing{animation:apply-out .28s ease-in forwards}
+#apply.closing::backdrop{animation:fade .28s reverse forwards}
+@keyframes apply-in{from{transform:translateX(100%)}}
+@keyframes apply-out{to{transform:translateX(100%)}}
+@keyframes fade{from{opacity:0}}
+.apply-panel{min-height:100%;padding:40px clamp(20px,5vw,56px) 48px}
+.apply-head{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:28px}
+.apply-head span{font:700 13px Arial;letter-spacing:.16em;color:var(--brand)}
+.apply-head h2{margin:10px 0 0}
+.apply-close{flex-shrink:0;width:48px;height:48px;border-radius:50%;border:1px solid #c9d4d9;background:white;font:28px/1 Arial;color:var(--navy)}
+.apply-close:hover{background:#f2f6f6}
+.apply-call{font-weight:650}
+.apply-call a{color:var(--brand)}
+body:has(#apply[open]){overflow:hidden}
+.apply-head h2{color:var(--brand)}
+@media(prefers-reduced-motion:reduce){#apply,#apply::backdrop{animation:none!important}}
