@@ -84,7 +84,7 @@ const fieldMedia = (() => {
     </div>`;
   const external = id => `<a class="film-external yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube에서 보기</a>`;
   const bullets = points => `<ul>${points.map(point => `<li>${point}</li>`).join('')}</ul>`;
-  const quote = key => `<a class="btn" href="contact.html?part=${key}#form">${({roof:'지붕',wall:'외벽',floor:'바닥',air:'진단'})[key]} 견적 문의하기</a>`;
+  const quote = key => `<a class="quote" href="contact.html?part=${key}#form">${({roof:'지붕',wall:'외벽',floor:'바닥',air:'진단'})[key]} 견적 문의하기</a>`;
   const more = key => `<a class="film-more" href="videos.html#${key}">관련 영상 더 보기</a>`;
   function bind(root) {
     root.querySelectorAll('[data-film]').forEach(button => {

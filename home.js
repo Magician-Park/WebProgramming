@@ -239,22 +239,21 @@ if (document.documentElement.classList.contains('count-stats')) {
         const [first, last] = text.match(/\d+/g).map(Number);
         const t0 = performance.now();
         const tick = now => {
-          const progress = Math.min(1, Math.max(0, (now - t0) / (panel ? 786 : 1400)));
+          const progress = Math.min(1, Math.max(0, (now - t0) / 786));
           if (progress === 1) {
             target.textContent = text;
             return;
           }
           // 범위는 두 수의 간격을 유지하고, 1일은 소수 단위로 센다.
-          const value = panel
-            ? text.replace(/\d+/g, n => first === 1
-                ? (Math.floor(progress * 10) / 10).toFixed(1)
-                : Math.floor(first * progress) + (last ? Number(n) - first : 0))
-            : text.replace(/\d+/g, n => Math.max(1, Math.round(n * (1 - (1 - progress) ** 3))));
+          // 프로젝트 50 제목 숫자도 공법 패널 숫자와 같은 속도·방식으로 센다.
+          const value = text.replace(/\d+/g, n => first === 1
+            ? (Math.floor(progress * 10) / 10).toFixed(1)
+            : Math.floor(first * progress) + (last ? Number(n) - first : 0));
           if (target.textContent !== value) target.textContent = value;
           requestAnimationFrame(tick);
         };
         tick(t0);
-        panel?.classList.add('lit');
+        (panel || target).classList.add('lit');
       };
       if (delay) setTimeout(start, delay);
       else start();

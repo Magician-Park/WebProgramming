@@ -257,5 +257,9 @@ body:has(#apply[open]){overflow:hidden}
 .panel.lit{animation:panel-lit 1.14s ease-out}
 .count-stats .panel:not(.lit) .stat b{opacity:0}
 .panel.lit .stat b{animation:stat-pop .4s cubic-bezier(.2,.7,.3,1.4)}
+/* 프로젝트 50 제목 숫자: 패널 숫자처럼 숨겨 두었다가 세기 시작할 때 톡 튀어나온다 */
+#campaign b{display:inline-block}
+.count-stats #campaign b:not(.lit){opacity:0}
+#campaign b.lit{animation:stat-pop .4s cubic-bezier(.2,.7,.3,1.4)}
 @keyframes panel-lit{from{background:#1d4fb8b0}}
 @keyframes stat-pop{from{transform:scale(.75);opacity:.4}}
