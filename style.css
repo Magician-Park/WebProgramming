@@ -101,6 +101,17 @@ body>footer{background:#050607;color:white;padding:56px 0}
 :is(.quote,.btn):is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 10px 22px #101e3940}
 :is(.quote,.btn):is(:hover,:focus-visible)::before{transform:scaleX(1)}
 :is(.quote,.btn):active{transform:translateY(0);box-shadow:0 3px 8px #101e3930}
+/* 관급 시공사례 배지(메뉴·탭 줄·안내 띠): 조달청 납품 실적을 눈에 띄게 */
+.gov{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--brand);color:white;font-size:11px;font-weight:700;line-height:1.5;letter-spacing:0;vertical-align:2px}
+/* 시공 사례(영상) 위 관급 안내 띠: 커서를 올리면 파랑이 왼쪽부터 차오름 */
+.gov-band{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 28px;padding:18px 24px;border:1px solid #cdd9f2;border-radius:12px;color:var(--navy);background:linear-gradient(var(--brand),var(--brand)) left/0 100% no-repeat #eef3fc;transition:background-size .45s cubic-bezier(.4,0,.2,1),color .2s,border-color .25s}
+.gov-band .gov{margin:0}
+.gov-band b{font-size:17px}
+.gov-band span{color:#3a4a6b;transition:color .2s}
+.gov-band i{margin-left:auto;font-style:normal;font-weight:700;color:var(--brand);transition:color .2s}
+@media(hover:hover){.gov-band:hover{background-size:100% 100%;border-color:var(--brand);color:white}.gov-band:hover :is(span,i){color:white}.gov-band:hover .gov{background:white;color:var(--brand)}}
+.gov-band:focus-visible{background-size:100% 100%;color:white}
+.gov-band:focus-visible :is(span,i){color:white}
 /* 머리글 견적 문의: 흰 바탕·회색 테두리 알약, 커서를 올리면 파랑이 왼쪽부터 차오름 */
 .quote,.quote:hover{background:white;color:var(--navy);border:1px solid #9aa3b2;border-radius:30px;font-weight:600}
 .quote{transition:transform .18s ease,box-shadow .18s ease,color .2s .1s,border-color .25s}

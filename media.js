@@ -23,9 +23,11 @@
     '옥상부터 수조까지 복잡한 형태의 바탕에 액상 방수재를 분사합니다.',
     '드론으로 촬영한 아파트 외벽을 3D 단지 모형으로 살펴보고, 동별 보수 결과를 확인합니다.'
   ];
+  // public.html(관급 시공사례)에 실린 영상: 목록에서도 관급 현장임을 썸네일에 표시한다. public.html 영상을 바꾸면 여기도 바꾼다.
+  const publicFilms = ['wRLu0gqleZE','sOnqqD5pO6A','m5jXJ_SRzWg','wSZ9GYbHfoA','byK9A3CIBiQ','FCAdFuHo1nE'];
   function card(film) {
     const [id,key,,title,place] = film;
-    return `<article class="film-card">${player(film)}
+    return `<article class="film-card">${player(film)}${publicFilms.includes(id) ? '<span class="gov-flag">관급 시공사례</span>' : ''}
       <div class="film-caption"><span>${groups[key] || labels[key]}${place ? ' · '+place : ''}</span>${external(id)}</div>
       <h3>${title}</h3>
       ${gallery && labels[key] ? `<a class="film-quote" href="contact.html?part=${key}#form">견적 문의하기</a>` : ''}
