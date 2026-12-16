@@ -54,6 +54,7 @@
 .case-head,.case-bar,.case-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .case-head{margin-bottom:24px}
 .case-head .film-more{padding:12px 0;color:var(--brand)}
+.case-more{display:flex;align-items:center;flex-wrap:wrap;gap:4px 28px} /* 관급 시공사례·영상 전체 보기 바로가기 */
 .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,36px)}
 .case-grid article{display:flex;flex-direction:column;border-top:2px solid var(--navy)}
 .case-grid article:target{border-color:var(--brand)}
