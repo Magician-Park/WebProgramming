@@ -111,7 +111,7 @@ if (lang === 'en') {
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('en-wait');
   const script = document.createElement('script');
-  script.src = 'en.js?v=79';
+  script.src = 'en.js?v=80';
   const loaded = new Promise(done => { script.onload = script.onerror = done; });
   document.head.append(script);
   const ready = new Promise(done => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', done) : done());
