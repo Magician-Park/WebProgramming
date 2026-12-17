@@ -4,7 +4,7 @@ const { resolve } = require('node:path');
 const { pathToFileURL, fileURLToPath } = require('node:url');
 const { chromium } = require('playwright');
 
-const pages = ['index', 'method', 'videos', 'company', 'contact', 'partner-contact', 'partner', 'ceo', 'history', 'vision', 'esg', 'vr', 'cert', 'spec', 'catalog', 'faq', 'public', 'news', 'press'];
+const pages = ['index', 'method', 'videos', 'company', 'contact', 'partner-contact', 'partner', 'ceo', 'history', 'vision', 'esg', 'vr', 'cert', 'spec', 'catalog', 'faq', 'public', 'news', 'press']; // 메뉴로 가는 19개 페이지(기사 페이지 article.html은 언론보도에서 들어간다)
 const base = pathToFileURL(resolve(__dirname, '..') + '/');
 const services = ['roof', 'wall', 'floor', 'air'];
 
@@ -46,7 +46,7 @@ async function check(page, name, width) {
     await nav.getByText('1', {exact:true}).click();
     await nav.locator('.prev:disabled').waitFor();
     assert.equal(await cards.first().getAttribute('src'), first);
-    await page.locator(name === 'press' ? 'button[data-source="MBN"]' : '.field-tabs [href="#company"]').click();
+    await page.locator(name === 'press' ? 'button[data-source="MBN"]' : '.subnav [href="videos.html#company"]').click();
     await nav.waitFor({state:'hidden'});
   }
 }

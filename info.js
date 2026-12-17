@@ -22,6 +22,7 @@
     bindForm(dialog.querySelector('form'));
     return dialog;
   });
+  ready.catch(() => {}); // 파일로 열었거나 오프라인이라 양식을 못 받아도 오류로 남기지 않는다(누르면 견적문의 페이지로 이동)
   quote.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();

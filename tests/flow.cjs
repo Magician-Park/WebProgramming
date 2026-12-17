@@ -8,7 +8,8 @@ async function exercise(page, modal) {
   if (!modal) url.search = '?type=project50&part=roof';
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
   if (modal) await page.locator('a[href*="type=project50"]').first().click();
-  const form = page.locator('.info form');
+  // 견적문의 페이지에는 페이지 양식(#form)과, 머리글 '견적 문의'용으로 그 양식을 복제한 신청 창(#apply)이 함께 있다
+  const form = page.locator(modal ? '#apply form' : '#form form');
   const part = form.locator('[name=part]');
   const type = form.locator('[name=type]');
   assert.equal(await part.inputValue(), 'air');
@@ -26,7 +27,7 @@ async function exercise(page, modal) {
   await form.locator('[name=file]').setInputFiles({ name: 'plan.pdf', mimeType: 'application/pdf', buffer: Buffer.from('test') });
   await form.locator('[name=agree]').check();
   await form.locator('button').click();
-  assert.match(await form.locator('[role=status]').innerText(), /실습용.*접수되지 않습니다/);
+  assert.match(await form.locator('[role=status]').innerText(), /입력 내용을 확인했습니다/);
   await type.selectOption('quote');
   assert(await part.isEnabled());
   assert.equal(await form.locator('[role=status]').textContent(), '');
@@ -55,7 +56,7 @@ async function exercise(page, modal) {
   await form.locator('button').click();
   await page.locator('#apply [data-close]').click();
   await page.locator('#apply').waitFor({ state: 'hidden' });
-  await page.locator('.finale-actions a').click();
+  await page.locator('.finale-actions a.btn').click(); // 옆의 전화 상담 링크는 빼고 '견적 문의하기'만
   assert.equal(await part.inputValue(), 'other');
   assert(await page.locator('#case-context').isHidden());
   assert.equal(await form.locator('[aria-invalid=true]').count(), 0);
