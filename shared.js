@@ -3,7 +3,7 @@ const menu = [
   ['회사소개', 'ceo.html', [['CEO 인사말','ceo.html'],['회사소개','company.html'],['연혁','history.html'],['회사비전','vision.html'],['ESG 경영','esg.html'],['회사VR','vr.html']]],
   ['기술공법', 'method.html', [['루프가드 (지붕방수)','method.html#roofguard'],['월터가드 (외벽보수방수)','method.html#wallguard'],['펜터가드 (지하주차장 포장)','method.html#penterguard'],['로드가드 (미끄럼방지 포장)','method.html#roadguard'],['폴리우레아 (친환경 방수재)','method.html#polyurea'],['특허 및 인증','cert.html']]],
   ['시공사례', 'videos.html', [['지붕방수(루프가드)','videos.html#roof'],['외벽보수/방수(월터가드)','videos.html#wall'],['바닥재(펜터가드/로드가드)','videos.html#floor'],['관급 시공사례 <small class="gov">조달청</small>','public.html']]],
-  ['시공문의', 'contact.html', [['ROOF GUARD 시방서','spec.html'],['견적문의','contact.html#form'],['E-카탈로그','catalog.html'],['자주묻는질문','faq.html']]],
+  ['시공문의', 'contact.html', [['ROOF GUARD 시방서','spec.html'],['견적 문의','contact.html#form'],['E-카탈로그','catalog.html'],['자주 묻는 질문','faq.html']]],
   ['협력기업', 'partner.html', [['협약사 리스트','partner.html#list'],['협약 문의','partner-contact.html']]],
   ['소식', 'news.html', [['소식','news.html'],['언론보도','press.html']]]
 ];
@@ -55,6 +55,9 @@ document.addEventListener('keydown',event=>{
     trigger.focus();
   }
 });
+// 오른쪽 아래에 늘 떠 있는 맨 위로 버튼
+document.body.insertAdjacentHTML('beforeend', `<button type="button" class="to-top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>TOP</button>`);
+document.querySelector('.to-top').addEventListener('click', () => scrollTo({ top: 0 }));
 document.querySelector('footer').innerHTML = `<div class="wrap footrow">
 <a class="footlogo" href="index.html">${logo}</a>
 <div class="footinfo"><dl>
@@ -113,7 +116,7 @@ if (lang === 'en') {
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('en-wait');
   const script = document.createElement('script');
-  script.src = 'en.js?v=84';
+  script.src = 'en.js?v=88';
   const loaded = new Promise(done => { script.onload = script.onerror = done; });
   document.head.append(script);
   const ready = new Promise(done => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', done) : done());

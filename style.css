@@ -159,3 +159,9 @@ html{scroll-behavior:smooth}
 .field-tabs.gliding a[aria-current]{border-color:transparent}
 .gliding a{text-decoration:none!important} /* 본문 링크용 밑줄(info.css)이 파란 바와 겹치지 않게 */
 @media(max-width:1200px){#navigation .glide{display:none}}
+/* 맨 위로 버튼: 스크롤해도 오른쪽 아래에 고정 */
+.to-top{position:fixed;right:clamp(16px,2.4vw,36px);bottom:clamp(16px,2.4vw,36px);z-index:40;display:grid;place-items:center;align-content:center;gap:1px;width:58px;height:58px;padding:0;border:1px solid #d9e2e5;border-radius:50%;background:white;color:var(--navy);font:800 11px/1 Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px #101e3926;transition:background .2s,color .2s,border-color .2s}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.to-top:is(:hover,:focus-visible){background:var(--brand);border-color:var(--brand);color:white}
+@media(max-width:760px){.to-top{width:48px;height:48px;font-size:10px}.to-top svg{width:17px;height:17px}}
+
