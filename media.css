@@ -28,16 +28,15 @@
 .film-more:hover,.film-quote:hover,.film-external:hover{text-decoration:underline}
 .field-page{padding-block:clamp(50px,7vw,120px) 110px}
 .field-heading h1{font-size:clamp(40px,5vw,80px);letter-spacing:-.055em;margin:10px 0 40px;line-height:1.12}
-.field-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #c0cece;gap:0 28px;margin-bottom:44px}
-.field-tabs a{display:flex;align-items:center;gap:6px;padding:15px 0;border-bottom:3px solid transparent;font-weight:600;font-size:18px}
-.field-tabs a[aria-current]{color:var(--brand);border-color:currentColor}
-.field-tabs small{font:14px Arial}
 .film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 24px}
 /* 관급 현장 영상: 썸네일 왼쪽 위 파란 표시(재생 중에는 숨김) */
 .film-card{position:relative}
+:root{--p50:#b9530b} /* 에어레카 프로젝트 50 강조색(주황) */
 .gov-flag{position:absolute;top:12px;left:12px;z-index:1;padding:5px 12px;border-radius:99px;background:var(--brand);color:white;font-size:13px;font-weight:700;box-shadow:0 4px 12px #0006;pointer-events:none}
 .film-player:has(iframe)+.gov-flag{display:none}
 .film-card:has(.gov-flag) .film-player{outline:3px solid var(--brand);outline-offset:6px;box-shadow:0 12px 28px #1747a633} /* 썸네일과 6px 띄워 겉에 두른 파란 띠 */
+.p50-flag{background:var(--p50)}
+.film-card:has(.p50-flag) .film-player{outline-color:var(--p50);box-shadow:0 12px 28px #b9530b33}
 .film-card h3{font-size:20px;line-height:1.48;letter-spacing:-.04em;margin:0 0 14px}
 .field-method{display:grid;grid-template-columns:1fr 2fr;gap:30px;padding:24px 0 50px;border-bottom:1px solid #c0cece;margin-bottom:30px}
 .field-method p{font-size:clamp(20px,1.7vw,27px);line-height:1.5;letter-spacing:-.035em;margin:0}
@@ -49,8 +48,6 @@
 }
 @media(max-width:650px){
  .film-grid{grid-template-columns:1fr;gap:38px}
- .field-tabs{gap:0 16px;margin-bottom:26px}
- .field-tabs a{font-size:15px;padding:12px 0}
  .film-actions{gap:8px 16px;margin-top:22px}
  .film-more{font-size:14px}
  .field-copy p{margin-top:16px}

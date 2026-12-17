@@ -27,7 +27,7 @@ document.querySelector('header').innerHTML = `<div class="headrow wrap">
 
 // 하위 페이지 머리 그림 아래에 같은 묶음의 페이지 탭을 붙인다.
 const cover = document.querySelector('.info-cover');
-if (cover && group) {
+if (cover && group && !document.querySelector('.field-tabs')) {
   const items = group[2];
   cover.insertAdjacentHTML('afterend', `<nav class="wrap subnav" aria-label="${group[0]} 메뉴">${items.map(item =>
     `<a href="${item[1]}">${item[0]}</a>`).join('')}</nav>`);
@@ -111,7 +111,7 @@ if (lang === 'en') {
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('en-wait');
   const script = document.createElement('script');
-  script.src = 'en.js?v=80';
+  script.src = 'en.js?v=83';
   const loaded = new Promise(done => { script.onload = script.onerror = done; });
   document.head.append(script);
   const ready = new Promise(done => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', done) : done());

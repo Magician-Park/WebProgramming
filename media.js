@@ -25,9 +25,12 @@
   ];
   // public.html(관급 시공사례)에 실린 영상: 목록에서도 관급 현장임을 썸네일에 표시한다. public.html 영상을 바꾸면 여기도 바꾼다.
   const publicFilms = ['wRLu0gqleZE','sOnqqD5pO6A','m5jXJ_SRzWg','wSZ9GYbHfoA','byK9A3CIBiQ','FCAdFuHo1nE','K12KtaUPbeA'];
+  // 에어레카 프로젝트 50(아파트 외벽 드론·AI 진단)을 공개하거나 그 진단을 실제 아파트에 쓴 영상: 주황 띠로 표시한다.
+  const projectFilms = ['b615Dmhrm4k','n2dcunpMXis','gWuzqYtswSY','X99L_lvLhLU'];
   function card(film) {
     const [id,key,,title,place] = film;
-    return `<article class="film-card">${player(film)}${publicFilms.includes(id) ? '<span class="gov-flag">관급 시공사례</span>' : ''}
+    const flag = publicFilms.includes(id) ? '<span class="gov-flag">관급 시공사례</span>' : projectFilms.includes(id) ? '<span class="gov-flag p50-flag">에어레카 프로젝트 50</span>' : '';
+    return `<article class="film-card">${player(film)}${flag}
       <div class="film-caption"><span>${groups[key] || labels[key]}${place ? ' · '+place : ''}</span>${external(id)}</div>
       <h3>${title}</h3>
       ${gallery && labels[key] ? `<a class="film-quote" href="contact.html?part=${key}#form">견적 문의하기</a>` : ''}
@@ -43,7 +46,7 @@
     return `${details}<div class="field-related"><h2>관련 시공 영상</h2>${more(key)}</div>
       ${grid(picks[key].map(find))}<div class="film-actions">${quote(key)}</div>`;
   }
-  tabs.innerHTML = keys.map(key => `<a href="#${key}">${groups[key]}${gallery ? ' <small>'+filtered(key).length+'</small>' : ''}</a>`).join('');
+  tabs.innerHTML = keys.map(key => `<a href="#${key}">${groups[key]}${gallery ? ' <small>'+filtered(key).length+'</small>' : ''}</a>`).join('') + (gallery ? '' : '<a href="cert.html">특허 및 인증</a>');
   function render() {
     const hash = gallery ? location.hash.slice(1).split('/')[0] : location.hash.slice(1);
     const product = gallery ? null : topics.find(topic => anchors[topic[1]] === hash);

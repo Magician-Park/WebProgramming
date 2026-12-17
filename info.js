@@ -1,28 +1,37 @@
-// 견적 신청 옆 창(#apply): 첫 화면은 index.html에 있고, 견적문의 페이지는 머리글 '견적 문의'가
-// 같은 페이지 주소라 반응이 없으므로 페이지 양식을 복제해 같은 창을 만든다. 여는 일은 각 페이지가, 닫는 일은 여기서 한다.
+// 견적 신청 옆 창(#apply): 첫 화면은 index.html에 직접 있고(여는 일은 home.js), 나머지 페이지는
+// 머리글 '견적 문의'를 누르면 견적문의 페이지 양식으로 같은 창을 만들어 띄운다.
+// 견적문의 페이지는 자기 양식을 복제하고, 다른 페이지는 contact.html을 받아 양식을 가져온다(실패하면 원래대로 이동).
 (() => {
-  const pageForm = document.querySelector('#form form');
   const quote = document.querySelector('.actions .quote');
-  if (!pageForm || !quote || document.querySelector('#apply')) return;
-  const dialog = document.createElement('dialog');
-  dialog.id = 'apply';
-  dialog.className = 'info';
-  dialog.setAttribute('aria-labelledby', 'apply-dialog-title');
-  dialog.innerHTML = `<div class="apply-panel"><div class="apply-head">
+  if (!quote || document.querySelector('#apply')) return;
+  const pageForm = location.pathname.endsWith('/contact.html') && document.querySelector('#form form'); // 협약 문의 페이지 양식은 쓰지 않는다
+  const ready = (pageForm ? Promise.resolve(pageForm) :
+    fetch('contact.html').then(res => res.ok ? res.text() : Promise.reject())
+      .then(html => new DOMParser().parseFromString(html, 'text/html').querySelector('#form form') || Promise.reject())
+  ).then(source => {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'apply';
+    dialog.className = 'info';
+    dialog.setAttribute('aria-labelledby', 'apply-dialog-title');
+    dialog.innerHTML = `<div class="apply-panel"><div class="apply-head">
 <div><span>APPLY</span><h2 id="apply-dialog-title">시공 견적 신청</h2><p>별표(*)는 필수 항목입니다.</p></div>
 <button type="button" class="apply-close" data-close aria-label="신청 창 닫기">×</button></div></div>`;
-  dialog.firstChild.append(pageForm.cloneNode(true));
-  document.body.append(dialog);
+    dialog.firstChild.append(document.importNode(source, true));
+    document.body.append(dialog);
+    setupClose(dialog);
+    bindForm(dialog.querySelector('form'));
+    return dialog;
+  });
   quote.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    dialog.showModal();
-    dialog.scrollTop = 0;
+    ready.then(dialog => {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }, () => { location.href = quote.href; });
   });
 })();
-(() => {
-  const dialog = document.querySelector('#apply');
-  if (!dialog) return;
+function setupClose(dialog) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function closeApply() {
     if (dialog.classList.contains('closing')) return;
@@ -37,9 +46,11 @@
   dialog.addEventListener('click', event => {
     if (event.target === dialog || event.target.closest('[data-close]')) closeApply();
   });
-})();
+}
+if (document.querySelector('#apply')) setupClose(document.querySelector('#apply')); // index.html의 창
 
-for (const form of document.querySelectorAll('.info form')) {
+document.querySelectorAll('.info form').forEach(bindForm);
+function bindForm(form) {
   const params = new URLSearchParams(location.search);
   for (const select of form.querySelectorAll('select')) {
     const choice = params.get(select.name);
@@ -52,7 +63,8 @@ for (const form of document.querySelectorAll('.info form')) {
   const options = {
     quote: ['시공 견적 신청', message.placeholder],
     partner: ['협약 문의', '활동 지역과 관심 있는 공법을 알려주세요.'],
-    project50: ['에어레카 프로젝트 50 신청', '단지명, 소재지와 2027년 외벽 보수·재도장 예정 시기를 알려주세요.']
+    project50: ['에어레카 프로젝트 50 신청', '단지명, 소재지와 2027년 외벽 보수·재도장 예정 시기를 알려주세요.'],
+    vr: ['VR 관람 문의', '관람을 원하는 공간(본사·공장)과 희망 일정을 알려주세요.']
   };
   let previousPart = part.value;
   function updateType() {
@@ -121,6 +133,7 @@ for (const form of document.querySelectorAll('.info form')) {
   });
   form.addEventListener('reset', () => {
     part.disabled = false;
+    setTimeout(updateType); // 값이 되돌아간 뒤 제목·안내 문구도 맞춘다
     fileName.textContent = '파일을 선택해 주세요.';
     fileName.classList.remove('on');
     status.textContent = '';
