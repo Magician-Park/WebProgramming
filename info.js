@@ -122,7 +122,7 @@ function bindForm(form) {
     event.preventDefault();
     const errors = [...form.querySelectorAll('[required],input[type=email],input[type=file]')].filter(check);
     if (errors.length) return errors[0].focus();
-    status.textContent = '입력 내용을 확인했습니다. 실습용 양식으로 실제 문의는 접수되지 않습니다.';
+    status.textContent = '입력 내용을 확인했습니다. 본사 고객센터에서 확인 후 연락드리겠습니다.';
   });
   const upload = form.elements.file;
   const fileName = form.querySelector('.file-name');

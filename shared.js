@@ -26,14 +26,16 @@ document.querySelector('header').innerHTML = `<div class="headrow wrap">
 <button id="toggle" aria-label="메뉴" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button></div></div>`;
 
 // 하위 페이지 머리 그림 아래에 같은 묶음의 페이지 탭을 붙인다.
-const cover = document.querySelector('.info-cover');
-if (cover && group && !document.querySelector('.field-tabs')) {
+const cover = document.querySelector('.info-cover, .video-cover');
+if (cover && group && !document.querySelector('.field-tabs:not([hidden])')) {
   const items = group[2];
   cover.insertAdjacentHTML('afterend', `<nav class="wrap subnav" aria-label="${group[0]} 메뉴">${items.map(item =>
     `<a href="${item[1]}">${item[0]}</a>`).join('')}</nav>`);
   // 같은 페이지 안에서 탭을 눌러 #위치가 바뀌면 선택 표시도 따라간다.
   const markTab = () => {
-    const current = items.find(([, href]) => href === here + location.hash) || items.find(([, href]) => file(href) === here);
+    // 공법 안내의 분야 주소(#roof 등)는 대표 공법 탭에 표시하고, 에어레카(#air·#aireka)는 메뉴에 없어 표시하지 않는다.
+    const alias = here === 'method.html' && { '#roof': '#roofguard', '#wall': '#wallguard', '#floor': '#penterguard', '#air': '-', '#aireka': '-' }[location.hash];
+    const current = items.find(([, href]) => href === here + (alias || location.hash)) || (alias === '-' ? null : items.find(([, href]) => file(href) === here));
     document.querySelectorAll('.subnav a').forEach((link, i) => items[i] === current ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current'));
   };
   markTab();
@@ -111,7 +113,7 @@ if (lang === 'en') {
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('en-wait');
   const script = document.createElement('script');
-  script.src = 'en.js?v=83';
+  script.src = 'en.js?v=84';
   const loaded = new Promise(done => { script.onload = script.onerror = done; });
   document.head.append(script);
   const ready = new Promise(done => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', done) : done());

@@ -152,7 +152,7 @@ window.EN = {
 "별표(*)는 필수 항목입니다.": "Fields marked with an asterisk (*) are required.",
 "실습용 양식입니다. 입력한 정보와 파일은 전송되지 않습니다.": "This is a demo form. Your information and files will not be sent.",
 "입력 내용 확인": "Check entries",
-"입력 내용을 확인했습니다. 실습용 양식으로 실제 문의는 접수되지 않습니다.": "Your entries passed validation. This is a demo form. No inquiry was submitted.",
+"입력 내용을 확인했습니다. 본사 고객센터에서 확인 후 연락드리겠습니다.": "We have received your entries. Our customer center will review them and contact you.",
 "신청 창 닫기": "Close application window",
 "문의 유형": "Inquiry type",
 "에어레카 프로젝트 50 신청": "AIREKA Project 50 Application",

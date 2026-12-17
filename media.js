@@ -46,7 +46,7 @@
     return `${details}<div class="field-related"><h2>관련 시공 영상</h2>${more(key)}</div>
       ${grid(picks[key].map(find))}<div class="film-actions">${quote(key)}</div>`;
   }
-  tabs.innerHTML = keys.map(key => `<a href="#${key}">${groups[key]}${gallery ? ' <small>'+filtered(key).length+'</small>' : ''}</a>`).join('') + (gallery ? '' : '<a href="cert.html">특허 및 인증</a>');
+  tabs.innerHTML = keys.map(key => `<a href="#${key}">${groups[key]}${gallery ? ' <small>'+filtered(key).length+'</small>' : ''}</a>`).join('');
   function render() {
     const hash = gallery ? location.hash.slice(1).split('/')[0] : location.hash.slice(1);
     const product = gallery ? null : topics.find(topic => anchors[topic[1]] === hash);
