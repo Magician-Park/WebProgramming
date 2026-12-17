@@ -60,25 +60,25 @@ document.addEventListener('keydown',event=>{
     trigger.focus();
   }
 });
-// 탭·필터로 내용이 바뀔 때: 지금 내용이 흐려져 사라진 뒤(페이드 아웃) 새 내용이 나타난다(페이드 인).
-// 빠르게 연달아 누르면 마지막 것만 그린다. 움직임 줄이기 설정이면 바로 바꾼다.
-let fadeTimer;
-function fadeSwap(targets, update) {
+// 탭·필터·페이지 번호로 내용이 바뀔 때: 내용을 바로 바꾸고, 화면 안에 보이는 새 내용을 아래에서 떠오르게 한다.
+// 카드 목록(영상·기사·질문)은 카드를 왼쪽부터 차례로, 그 밖의 내용(공법 설명·협약사 표)은 영역째 올린다. 움직임 줄이기 설정이면 바로 바꾼다.
+function riseSwap(targets, update) {
+  update();
   const els = [].concat(targets).filter(Boolean);
-  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return update();
-  clearTimeout(fadeTimer);
-  els.forEach(el => el.classList.add('fade-swap', 'fade-out'));
-  fadeTimer = setTimeout(() => {
-    update();
-    void document.body.offsetWidth; // 새로 보이는 요소도 투명한 상태에서 시작하게 한다
-    els.forEach(el => el.classList.remove('fade-out'));
-    // 화면 안에 새로 나온 카드·질문에는 스크롤 등장(.rise)을 걸지 않는다: 페이드 뒤에 또 떠오르면 두 번 로드되는 것처럼 보인다.
-    // (스크롤 등장은 MutationObserver가 마이크로태스크로 붙이므로 그 뒤에 뗀다.)
-    Promise.resolve().then(() => els.flatMap(el => [el, ...el.querySelectorAll('.rise')]).forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (el.classList.contains('rise') && r.top < innerHeight && r.bottom > 0) el.classList.remove('rise');
-    }));
-  }, 200);
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const CARDS = '.film-card, .press-card, .questions details';
+  const inView = el => { const r = el.getBoundingClientRect(); return r.height && r.top < innerHeight && r.bottom > 0; };
+  // 스크롤 등장(.rise)이 붙고(MutationObserver) 쪽 번호 이동 스크롤(pagination.js)이 끝난 다음 프레임에서 화면 안의 것만 직접 올린다(두 번 떠오르지 않게).
+  requestAnimationFrame(() => {
+    const cards = els.flatMap(el => el.matches(CARDS) ? [el]
+      : el.matches('.field-body') && !el.firstElementChild?.matches('.film-grid') ? [] // 공법 설명 뒤에 붙은 영상 카드는 영역째 올린다
+      : [...el.querySelectorAll(CARDS)]).filter(el => !el.hidden && inView(el));
+    (cards.length ? cards : els.filter(el => !el.hidden && inView(el))).forEach((el, k) => {
+      el.classList.remove('rise', 'risen');
+      el.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 650, delay: Math.min(k, 5) * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+  });
 }
 // 오른쪽 아래에 늘 떠 있는 맨 위로 버튼
 document.body.insertAdjacentHTML('beforeend', `<button type="button" class="to-top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>TOP</button>`);
@@ -191,7 +191,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventLi
     n.querySelectorAll(RISE).forEach(el => hide(el));
   }))).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
 
-  // 탭·필터·페이지 번호로 내용이 바뀔 때의 전환은 fadeSwap(페이드 아웃→인) 하나만 쓴다. 예전의 '아래에서 떠오르기'와 겹치면 두 번 로드되는 것처럼 보였다.
+  // 탭·필터·페이지 번호로 내용이 바뀔 때의 전환은 riseSwap(위) 하나만 쓴다.
 });
 
 // 탭 아래 파란 바: 바 하나를 두고, 선택이 바뀌거나 마우스·키보드로 다른 탭에 가면 그 자리로 미끄러지게 옮긴다.

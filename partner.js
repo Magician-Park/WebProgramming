@@ -24,7 +24,7 @@
     button.addEventListener('click', () => {
       region = button.dataset.region;
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      fadeSwap([document.querySelector('.partner-table'), empty], apply);
+      riseSwap([document.querySelector('.partner-table'), empty], apply);
     });
   }
   input.addEventListener('input', apply);

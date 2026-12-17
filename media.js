@@ -48,7 +48,7 @@
   }
   tabs.innerHTML = keys.map(key => `<a href="#${key}">${groups[key]}${gallery ? ' <small>'+filtered(key).length+'</small>' : ''}</a>`).join('');
   let shown; // 지금 그려진 분류(영상 목록은 페이지 번호까지)
-  function render(fade) {
+  function render(animate) {
     const hash = gallery ? location.hash.slice(1).split('/')[0] : location.hash.slice(1);
     const product = gallery ? null : topics.find(topic => anchors[topic[1]] === hash);
     const key = product ? product[0] : keys.includes(hash) ? hash : keys[0];
@@ -64,7 +64,7 @@
       if (product) document.getElementById(hash).scrollIntoView();
     };
     if (state === shown) { if (product) document.getElementById(hash).scrollIntoView(); return; } // 같은 분류 안의 공법으로만 이동
-    fade ? fadeSwap(body, draw) : draw();
+    animate ? riseSwap(body, draw) : draw();
   }
   tabs.onkeydown = e => {
     if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;

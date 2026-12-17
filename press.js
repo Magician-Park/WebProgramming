@@ -4,11 +4,11 @@
   const buttons = [...document.querySelectorAll('.press-filters button')];
   const count = document.querySelector('#press-count');
   const group = button => button.dataset.source === '전체' ? 'all' : encodeURIComponent(button.dataset.source);
-  function apply(fade) {
+  function apply(animate) {
     const hash = location.hash.slice(1).split('/')[0];
     const active = buttons.find(button => group(button) === hash) || buttons[0];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
-    fade ? fadeSwap(document.querySelector('.press-grid'), () => draw(active)) : draw(active);
+    animate ? riseSwap(document.querySelector('.press-grid'), () => draw(active)) : draw(active);
   }
   function draw(active) {
     const source = active.dataset.source;
