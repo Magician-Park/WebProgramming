@@ -155,9 +155,9 @@ function enterText() { requestAnimationFrame(() => {
     [...seen].filter(el => ![...seen].some(o => o !== el && o.contains(el)) && !el.closest('.rise, [hidden]'))
       .map(el => [el, el.getBoundingClientRect()]).filter(([, r]) => r.height && r.top < innerHeight && r.bottom > covered)
       .sort(([, a], [, b]) => a.top - b.top || a.left - b.left)
-      // 한 줄씩 천천히: 1.1초 동안 50px 올라오고, 다음 글씨는 0.11초 뒤에 이어서(11번째부터는 함께)
+      // 한 줄씩 차례로: 0.95초 동안 50px 올라오고, 다음 글씨는 0.09초 뒤에 이어서(11번째부터는 함께)
       .forEach(([el], k) => el.animate([{ opacity: 0, transform: 'translateY(50px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 1100, delay: 120 + Math.min(k, 10) * 110, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' }));
+        { duration: 950, delay: 100 + Math.min(k, 10) * 90, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' }));
   }
   root.classList.add('entered');
 }); }
