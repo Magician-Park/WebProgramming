@@ -2,7 +2,7 @@
 const menu = [
   ['회사소개', 'ceo.html', [['CEO 인사말','ceo.html'],['회사소개','company.html'],['연혁','history.html'],['회사비전','vision.html'],['ESG 경영','esg.html'],['회사VR','vr.html']]],
   ['기술공법', 'method.html', [['루프가드 (지붕방수)','method.html#roofguard'],['월터가드 (외벽보수방수)','method.html#wallguard'],['펜터가드 (지하주차장 포장)','method.html#penterguard'],['로드가드 (미끄럼방지 포장)','method.html#roadguard'],['폴리우레아 (친환경 방수재)','method.html#polyurea'],['특허 및 인증','cert.html']]],
-  ['시공사례', 'videos.html', [['지붕방수(루프가드)','videos.html#roof'],['외벽보수/방수(월터가드)','videos.html#wall'],['바닥재(펜터가드/로드가드)','videos.html#floor'],['관급 시공사례 <small class="gov">조달청</small>','public.html']]],
+  ['시공사례', 'videos.html', [['전체 영상','videos.html#all'],['지붕방수(루프가드)','videos.html#roof'],['외벽보수/방수(월터가드)','videos.html#wall'],['바닥재(펜터가드/로드가드)','videos.html#floor'],['에어레카(드론 검사)','videos.html#air'],['회사 소개 영상','videos.html#company'],['관급 시공사례 <small class="gov">조달청</small>','public.html']]],
   ['시공문의', 'contact.html', [['ROOF GUARD 시방서','spec.html'],['견적 문의','contact.html#form'],['E-카탈로그','catalog.html'],['자주 묻는 질문','faq.html']]],
   ['협력기업', 'partner.html', [['협약사 리스트','partner.html#list'],['협약 문의','partner-contact.html']]],
   ['소식', 'news.html', [['소식','news.html'],['언론보도','press.html']]]
@@ -34,8 +34,10 @@ if (cover && group && !document.querySelector('.field-tabs:not([hidden])')) {
   // 같은 페이지 안에서 탭을 눌러 #위치가 바뀌면 선택 표시도 따라간다.
   const markTab = () => {
     // 공법 안내의 분야 주소(#roof 등)는 대표 공법 탭에 표시하고, 에어레카(#air·#aireka)는 메뉴에 없어 표시하지 않는다.
-    const alias = here === 'method.html' && { '#roof': '#roofguard', '#wall': '#wallguard', '#floor': '#penterguard', '#air': '-', '#aireka': '-' }[location.hash];
-    const current = items.find(([, href]) => href === here + (alias || location.hash)) || (alias === '-' ? null : items.find(([, href]) => file(href) === here));
+    // 시공 사례(영상)는 쪽 번호(#roof/2)를 떼고 보며, 주소에 분류가 없으면 '전체 영상'이다.
+    const hash = here === 'videos.html' ? location.hash.split('/')[0] || '#all' : location.hash;
+    const alias = here === 'method.html' && { '#roof': '#roofguard', '#wall': '#wallguard', '#floor': '#penterguard', '#air': '-', '#aireka': '-' }[hash];
+    const current = items.find(([, href]) => href === here + (alias || hash)) || (alias === '-' ? null : items.find(([, href]) => file(href) === here));
     document.querySelectorAll('.subnav a').forEach((link, i) => items[i] === current ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current'));
   };
   markTab();
@@ -130,7 +132,7 @@ if (lang === 'en') {
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('en-wait');
   const script = document.createElement('script');
-  script.src = 'en.js?v=89';
+  script.src = 'en.js?v=91';
   const loaded = new Promise(done => { script.onload = script.onerror = done; });
   document.head.append(script);
   const ready = new Promise(done => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', done) : done());
