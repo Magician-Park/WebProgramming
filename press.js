@@ -4,10 +4,13 @@
   const buttons = [...document.querySelectorAll('.press-filters button')];
   const count = document.querySelector('#press-count');
   const group = button => button.dataset.source === '전체' ? 'all' : encodeURIComponent(button.dataset.source);
-  function apply() {
+  function apply(fade) {
     const hash = location.hash.slice(1).split('/')[0];
     const active = buttons.find(button => group(button) === hash) || buttons[0];
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+    fade ? fadeSwap(document.querySelector('.press-grid'), () => draw(active)) : draw(active);
+  }
+  function draw(active) {
     const source = active.dataset.source;
     const match = cards.filter(card => source === '전체' || card.dataset.source === source);
     cards.forEach(card => { card.hidden = true; });
@@ -21,6 +24,6 @@
   for (const button of buttons) {
     button.onclick = () => { location.hash = group(button); };
   }
-  window.addEventListener('hashchange', apply);
+  window.addEventListener('hashchange', () => apply(true));
   apply();
 })();

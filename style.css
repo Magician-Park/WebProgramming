@@ -164,4 +164,9 @@ html{scroll-behavior:smooth}
 .to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .to-top:is(:hover,:focus-visible){background:var(--brand);border-color:var(--brand);color:white}
 @media(max-width:760px){.to-top{width:48px;height:48px;font-size:10px}.to-top svg{width:17px;height:17px}}
+/* 탭·필터 전환 페이드(shared.js fadeSwap) */
+.fade-swap{transition:opacity .22s ease}
+.fade-swap.fade-out{opacity:0}
+/* 같은 사이트 안에서 페이지를 옮길 때(공법 안내 ↔ 특허 및 인증 등) 화면을 부드럽게 겹쳐 바꾼다 */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 

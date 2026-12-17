@@ -159,7 +159,7 @@ document.addEventListener('click', event => {
     // 지금 배경을 복제해 밀어내고 새 배경을 반대쪽에서 들여온다(다음은 왼쪽으로, 이전은 오른쪽으로).
     document.querySelectorAll('.city.leaving').forEach(old => old.remove());
     if (motion) {
-      const old = city.cloneNode();
+      const old = city.cloneNode(true); // 드론 그림(2번 장면)도 배경과 함께 밀려 나간다
       old.classList.add('leaving');
       city.before(old);
       const slide = {duration: 600, easing: 'cubic-bezier(.4,0,.2,1)'};
@@ -167,6 +167,7 @@ document.addEventListener('click', event => {
       city.animate([{transform: `translateX(${step * 100}%)`}, {transform: 'none'}], slide);
     }
     city.style.backgroundImage = image ? 'url(' + image + ')' : '';
+    city.dataset.slide = index; // 2번(AIREKA) 장면에서만 드론이 보인다(home.css .drone-scene)
     label.textContent = category;
     title.innerHTML = heading;
     description.textContent = copy;
@@ -193,7 +194,7 @@ document.addEventListener('click', event => {
       intro.setAttribute('aria-live', 'off'); // 자동 전환은 화면 읽기 프로그램이 매번 읽지 않게 한다
       move(1);
       schedule();
-    }, 4000);
+    }, banner.classList.contains('played') ? 4000 : 6000); // 첫 장은 등장 효과를 볼 수 있게 조금 더 둔다
   }
   function updateToggle() {
     toggle.setAttribute('aria-label', automatic ? '자동 전환 일시정지' : '자동 전환 시작');
@@ -205,6 +206,7 @@ document.addEventListener('click', event => {
   forward.onclick = () => pick(1);
   toggle.onclick = () => { automatic = !automatic; updateToggle(); };
   document.addEventListener('visibilitychange', schedule);
+  setTimeout(() => banner.classList.add('played'), 2600); // 첫 접속 등장 효과(home.css)가 끝나면 다시 돌지 않게 한다
   updateToggle();
 })();
 

@@ -47,7 +47,8 @@
       ${grid(picks[key].map(find))}<div class="film-actions">${quote(key)}</div>`;
   }
   tabs.innerHTML = keys.map(key => `<a href="#${key}">${groups[key]}${gallery ? ' <small>'+filtered(key).length+'</small>' : ''}</a>`).join('');
-  function render() {
+  let shown; // 지금 그려진 분류(영상 목록은 페이지 번호까지)
+  function render(fade) {
     const hash = gallery ? location.hash.slice(1).split('/')[0] : location.hash.slice(1);
     const product = gallery ? null : topics.find(topic => anchors[topic[1]] === hash);
     const key = product ? product[0] : keys.includes(hash) ? hash : keys[0];
@@ -55,9 +56,15 @@
       if (link.hash === '#'+key) link.setAttribute('aria-current','true');
       else link.removeAttribute('aria-current');
     });
-    body.innerHTML = gallery ? grid(paginate(filtered(key), key)) : method(key);
-    bind(body);
-    if (product) document.getElementById(hash).scrollIntoView();
+    const state = gallery ? location.hash : key;
+    const draw = () => {
+      body.innerHTML = gallery ? grid(paginate(filtered(key), key)) : method(key);
+      bind(body);
+      shown = state;
+      if (product) document.getElementById(hash).scrollIntoView();
+    };
+    if (state === shown) { if (product) document.getElementById(hash).scrollIntoView(); return; } // 같은 분류 안의 공법으로만 이동
+    fade ? fadeSwap(body, draw) : draw();
   }
   tabs.onkeydown = e => {
     if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
@@ -67,6 +74,6 @@
     next.focus();
     next.click();
   };
-  window.addEventListener('hashchange',render);
+  window.addEventListener('hashchange',() => render(true));
   render();
 })();

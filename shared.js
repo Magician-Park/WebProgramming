@@ -55,6 +55,20 @@ document.addEventListener('keydown',event=>{
     trigger.focus();
   }
 });
+// 탭·필터로 내용이 바뀔 때: 지금 내용이 흐려져 사라진 뒤(페이드 아웃) 새 내용이 나타난다(페이드 인).
+// 빠르게 연달아 누르면 마지막 것만 그린다. 움직임 줄이기 설정이면 바로 바꾼다.
+let fadeTimer;
+function fadeSwap(targets, update) {
+  const els = [].concat(targets).filter(Boolean);
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return update();
+  clearTimeout(fadeTimer);
+  els.forEach(el => el.classList.add('fade-swap', 'fade-out'));
+  fadeTimer = setTimeout(() => {
+    update();
+    void document.body.offsetWidth; // 새로 보이는 요소도 투명한 상태에서 시작하게 한다
+    els.forEach(el => el.classList.remove('fade-out'));
+  }, 200);
+}
 // 오른쪽 아래에 늘 떠 있는 맨 위로 버튼
 document.body.insertAdjacentHTML('beforeend', `<button type="button" class="to-top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>TOP</button>`);
 document.querySelector('.to-top').addEventListener('click', () => scrollTo({ top: 0 }));
@@ -116,7 +130,7 @@ if (lang === 'en') {
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('en-wait');
   const script = document.createElement('script');
-  script.src = 'en.js?v=88';
+  script.src = 'en.js?v=89';
   const loaded = new Promise(done => { script.onload = script.onerror = done; });
   document.head.append(script);
   const ready = new Promise(done => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', done) : done());
