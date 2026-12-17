@@ -1,10 +1,13 @@
 /* 관급 시공사례: 왼쪽 영상, 오른쪽 설명 (짝수 현장은 좌우를 바꾼다) */
 .cover-sub{margin:-14px 0 0;color:#d7e3ea;font-size:clamp(15px,1.3vw,19px)}
-.public-index{display:flex;flex-wrap:wrap;gap:10px;padding-block:26px}
+.public-index{display:flex;flex-wrap:wrap;gap:10px;padding-block:16px}
+/* 현장 바로가기도 스크롤해도 탭 바 바로 아래에 붙어 따라온다(흰 바탕은 화면 양옆까지) */
+.public-index{position:sticky;top:calc(var(--head) + var(--sub, 0px));z-index:29;background:white;box-shadow:0 0 0 100vmax white,0 1px 0 100vmax #e3eaee;clip-path:inset(0 -100vmax -1px)}
+:root{--idx:76px}
 .public-index a{padding:10px 18px;border:1px solid #cfdadd;border-radius:30px;font-weight:600;color:#3a4a6b;background:linear-gradient(var(--brand),var(--brand)) left/0 100% no-repeat white;transition:background-size .4s cubic-bezier(.4,0,.2,1),border-color .2s,color .2s,transform .18s}
 @media(hover:hover){.public-index a:hover{background-size:100% 100%;border-color:var(--brand);color:white;transform:translateY(-2px);transition-delay:0s,0s,.12s,0s}}
 .public-index a:focus-visible{background-size:100% 100%;border-color:var(--brand);color:white}
-.info .case{padding-block:clamp(56px,7vw,110px);border:0;scroll-margin-top:var(--head)}
+.info .case{padding-block:clamp(56px,7vw,110px);border:0;scroll-margin-top:var(--idx)} /* 머리글·탭 바(scroll-padding)에 더해 바로가기 높이만큼 아래에 멈춘다 */
 .info .case:nth-of-type(odd){background:#f2f5f8}
 .case>.wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
 .case:nth-of-type(even) figure{order:2}
@@ -20,6 +23,13 @@
 .case-actions .btn{min-height:54px}
 .info .case-end{border:0;text-align:center;padding-block:clamp(60px,7vw,110px)}
 .case-end .case-actions{justify-content:center}
+@media(max-width:760px){
+  /* 휴대폰에서는 여러 줄로 쌓이지 않게 한 줄로 두고 옆으로 밀어 본다 */
+  .public-index{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:12px}
+  .public-index::-webkit-scrollbar{display:none}
+  .public-index a{flex:none;white-space:nowrap;padding:8px 15px;font-size:14px}
+  :root{--idx:62px}
+}
 @media(max-width:900px){
   .case>.wrap{grid-template-columns:1fr}
   .case:nth-of-type(even) figure{order:0}
