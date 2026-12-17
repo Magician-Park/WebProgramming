@@ -39,6 +39,9 @@ if (cover && group && !document.querySelector('.field-tabs:not([hidden])')) {
     const alias = here === 'method.html' && { '#roof': '#roofguard', '#wall': '#wallguard', '#floor': '#penterguard', '#air': '-', '#aireka': '-' }[hash];
     const current = items.find(([, href]) => href === here + (alias || hash)) || (alias === '-' ? null : items.find(([, href]) => file(href) === here));
     document.querySelectorAll('.subnav a').forEach((link, i) => items[i] === current ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current'));
+    // 휴대폰에서 한 줄로 밀리는 탭 바는 선택된 탭이 보이게 옆으로 옮겨 둔다
+    const nav = document.querySelector('.subnav'), on = nav.querySelector('[aria-current]');
+    if (on) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - 20;
   };
   markTab();
   window.addEventListener('hashchange', markTab);

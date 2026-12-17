@@ -23,7 +23,7 @@
 .hist-year:nth-child(even) li{flex-direction:row-reverse;text-align:right}
 @media(max-width:900px){
  .hist{grid-template-columns:1fr}
- .hist-nav{position:sticky;top:var(--head);z-index:2;display:flex;gap:18px;overflow-x:auto;padding:12px 0;background:white;border-bottom:1px solid #d9e2e5}
+ .hist-nav{position:sticky;top:calc(var(--head) + var(--sub, 0px));z-index:2;display:flex;gap:18px;overflow-x:auto;padding:12px 0;background:white;border-bottom:1px solid #d9e2e5}
  .hist-nav a{white-space:nowrap}
  .hist-nav a[aria-current]{transform:none}
  .hist-years:before{left:5px}

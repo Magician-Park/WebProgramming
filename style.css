@@ -120,12 +120,18 @@ body>footer{background:#050607;color:white;padding:56px 0}
 :is(.link-line,.info-cover a,.info section a:not(.btn,.vr-btn,.cat-down),.film-more,.film-quote,.film-external,.panel-actions a:not(.btn),.event-actions a:not(.btn),.case-links a,.hero-film figcaption a,.field-body>a:not(.btn)){background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s ease,color .2s}
 :is(.link-line,.info-cover a,.info section a:not(.btn,.vr-btn,.cat-down),.film-more,.film-quote,.film-external,.panel-actions a:not(.btn),.event-actions a:not(.btn),.case-links a,.hero-film figcaption a,.field-body>a:not(.btn)):is(:hover,:focus-visible){background-size:100% 2px;text-decoration:none!important}
 .subnav{display:flex;flex-wrap:wrap;gap:6px 30px;border-bottom:1px solid #d9e2e5}
+/* 하위 페이지 탭 바는 스크롤해도 머리글 바로 아래에 붙어 따라온다. 흰 바탕은 그림자로 화면 양옆까지 넓힌다. */
+.subnav{position:sticky;top:var(--head);z-index:30;background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax -2px)}
+:root:has(.subnav){--sub:62px;scroll-padding-top:calc(var(--head) + var(--sub) + 20px)}
 .subnav a{position:relative;padding:22px 0 18px;font-weight:650;color:#4a5b7c;transition:color .2s}
 .subnav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--brand);transform:scaleX(0);transition:transform .25s ease}
 .subnav a:is(:hover,:focus-visible){color:var(--navy)}
 .subnav a:is(:hover,:focus-visible)::after,.subnav [aria-current]::after{transform:scaleX(1)}
 .subnav [aria-current]{color:var(--navy)}
-@media(max-width:760px){.subnav{gap:4px 20px}.subnav a{padding:16px 0 13px;font-size:15px}}
+@media(max-width:760px){.subnav{gap:4px 20px}.subnav a{padding:16px 0 13px;font-size:15px}
+/* 휴대폰에서는 여러 줄로 쌓이면 화면을 많이 가리므로 한 줄로 두고 옆으로 밀어 본다 */
+.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}.subnav a{flex:none;white-space:nowrap}
+:root:has(.subnav){--sub:50px}}
 /* 'YouTube에서 보기' 앞의 작은 유튜브 아이콘 */
 .yt{display:inline-flex;align-items:center;gap:6px}
 .yt::before{content:"";flex:none;width:18px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 17'%3E%3Crect width='24' height='17' rx='4.5' fill='%23FF0000'/%3E%3Cpath d='M9.6 4.6v7.8l6.8-3.9z' fill='white'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -143,7 +149,7 @@ html{scroll-behavior:smooth}
 .rise{opacity:0;transform:translateY(40px)}
 .rise.risen{opacity:1;transform:none;transition:opacity .7s ease calc(var(--i,0)*.12s),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*.12s)}
 /* 탭 아래 파란 바 하나가 선택·마우스를 따라 미끄러진다(shared.js의 glide). 탭마다 있던 밑줄은 숨긴다. */
-.gliding{position:relative}
+.gliding:not(.subnav){position:relative} /* 탭 바(.subnav)는 sticky라 그대로 파란 바의 기준이 된다 */
 .glide{position:absolute;left:0;top:0;height:3px;background:var(--brand);pointer-events:none;opacity:0}
 .glide.ready{transition:transform .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1),opacity .2s}
 .subnav .glide{margin-top:1px}
