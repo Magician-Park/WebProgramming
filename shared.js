@@ -69,6 +69,12 @@ function fadeSwap(targets, update) {
     update();
     void document.body.offsetWidth; // 새로 보이는 요소도 투명한 상태에서 시작하게 한다
     els.forEach(el => el.classList.remove('fade-out'));
+    // 화면 안에 새로 나온 카드·질문에는 스크롤 등장(.rise)을 걸지 않는다: 페이드 뒤에 또 떠오르면 두 번 로드되는 것처럼 보인다.
+    // (스크롤 등장은 MutationObserver가 마이크로태스크로 붙이므로 그 뒤에 뗀다.)
+    Promise.resolve().then(() => els.flatMap(el => [el, ...el.querySelectorAll('.rise')]).forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (el.classList.contains('rise') && r.top < innerHeight && r.bottom > 0) el.classList.remove('rise');
+    }));
   }, 200);
 }
 // 오른쪽 아래에 늘 떠 있는 맨 위로 버튼
@@ -182,33 +188,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventLi
     n.querySelectorAll(RISE).forEach(el => hide(el));
   }))).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
 
-  // 탭·필터·페이지 번호로 내용을 바꾸면 새 내용을 아래에서 떠오르게 한다.
-  // 카드 목록은 보이는 카드를 왼쪽부터 차례로, 그 밖의 내용(공법 설명·협약사 표)은 영역째 올린다.
-  const inView = el => { const r = el.getBoundingClientRect(); return r.height && r.top < innerHeight && r.bottom > 0; };
-  const area = kind => kind === 'page' ? document.querySelector('.pagination')?.previousElementSibling
-    : kind === 'tab' ? document.querySelector('.field-body')
-    : document.querySelector('.press-grid, .table-scroll') || document.querySelector('.questions');
-  document.addEventListener('click', e => {
-    const c = e.target.closest('.field-tabs a, .filters button, .pagination button');
-    if (!c) return;
-    const kind = c.closest('.pagination') ? 'page' : c.closest('.field-tabs') ? 'tab' : 'filter';
-    const held = area(kind);
-    if (held) held.style.opacity = 0; // 페이지 스크립트가 내용을 바꾸는 동안 잠깐 가린다
-    setTimeout(() => {
-      if (held) held.style.opacity = '';
-      const box = area(kind);
-      if (!box) return;
-      // 공법 설명 뒤에 붙은 영상 카드는 제외: 영역이 카드 목록으로 시작할 때만 카드별로 올린다
-      const list = box.matches('.field-body') ? (box.firstElementChild?.matches('.film-grid') ? box : null) : (box.querySelector('.press-card, details') ? box : null);
-      const all = list ? [...list.querySelectorAll('.film-card, .press-card, details')].filter(el => el.offsetParent) : [];
-      const cards = all.filter(inView);
-      all.filter(el => !inView(el)).forEach(el => hide(el)); // 화면 밖 카드는 스크롤하면 떠오르게 다시 건다
-      const lift = (el, k) => el.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 650, delay: Math.min(k, 5) * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-      if (!list) return lift(box, 0);
-      cards.forEach((el, k) => { el.classList.remove('rise', 'risen'); seen.unobserve(el); lift(el, k); });
-    }, 40);
-  });
+  // 탭·필터·페이지 번호로 내용이 바뀔 때의 전환은 fadeSwap(페이드 아웃→인) 하나만 쓴다. 예전의 '아래에서 떠오르기'와 겹치면 두 번 로드되는 것처럼 보였다.
 });
 
 // 탭 아래 파란 바: 바 하나를 두고, 선택이 바뀌거나 마우스·키보드로 다른 탭에 가면 그 자리로 미끄러지게 옮긴다.

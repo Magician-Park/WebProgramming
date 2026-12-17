@@ -155,8 +155,13 @@ function bindForm(form) {
   for (const button of filters) {
     button.addEventListener('click', () => {
       for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
-      fadeSwap([...rows], () => {
-        for (const row of rows) row.hidden = button !== filters[0] && row.dataset.group !== button.dataset.group; // 영어 화면에서도 맞도록 글자 대신 data-group으로 비교
+      // FAQ 필터만은 페이드 대신 예전처럼 화면 안의 질문이 아래에서 차례로 떠오른다(화면 밖 질문은 스크롤할 때 떠오름).
+      for (const row of rows) row.hidden = button !== filters[0] && row.dataset.group !== button.dataset.group; // 영어 화면에서도 맞도록 글자 대신 data-group으로 비교
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      [...rows].filter(row => !row.hidden && row.getBoundingClientRect().top < innerHeight).forEach((row, k) => {
+        row.classList.remove('rise', 'risen');
+        row.animate([{opacity: 0, transform: 'translateY(40px)'}, {opacity: 1, transform: 'none'}],
+          {duration: 650, delay: Math.min(k, 5) * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'});
       });
     });
   }
