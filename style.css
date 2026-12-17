@@ -171,3 +171,6 @@ html{scroll-behavior:smooth}
 .to-top:is(:hover,:focus-visible){background:var(--brand);border-color:var(--brand);color:white}
 @media(max-width:760px){.to-top{width:48px;height:48px;font-size:10px}.to-top svg{width:17px;height:17px}}
 
+/* 다른 페이지로 넘어오면 첫 화면에 보이는 글씨가 아래에서 차례로 떠오른다(shared.js enterText). 스크립트가 글씨를 띄울 준비를 마칠 때까지
+   머리글 아래를 잠깐 가려 글씨가 먼저 보였다 사라지는 깜빡임을 막는다. 첫 화면(.intro)은 자체 등장 효과가 있어 제외. */
+@media(prefers-reduced-motion:no-preference){html:not(.entered) body:not(:has(.intro))>:not(header){opacity:0}}

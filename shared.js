@@ -137,6 +137,32 @@ function translate(node, dict) {
   [...node.childNodes].forEach(child => translate(child, dict));
 }
 
+// 다른 페이지로 넘어오면 첫 화면에 보이는 글씨(제목·설명·탭·버튼 등)가 위에서부터 차례로 아래에서 떠오른다. 사진·배경은 그대로 둔다.
+// 글 덩어리 단위로 묶어 올리고(문단 안의 굵은 글씨·링크는 문단째), 스크롤 등장(.rise)을 기다리는 것은 건너뛴다.
+// #polyurea 같은 바로가기는 브라우저가 그 위치로 스크롤한 뒤에 화면 안을 재도록 다음 프레임(그리기 직전)에 잰다.
+function enterText() { requestAnimationFrame(() => {
+  const root = document.documentElement;
+  if (!document.querySelector('.intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let target = null; try { if (location.hash) target = document.querySelector(decodeURIComponent(location.hash)); } catch {}
+    target?.scrollIntoView({ behavior: 'instant' }); // 바로가기 위치로 먼저 옮겨야 그 화면의 글씨를 띄운다
+    // 머리글(과 붙어 있는 탭 바) 뒤에 가려진 글씨는 빼고 잰다
+    const head = document.querySelector('body>header').getBoundingClientRect().bottom, sub = document.querySelector('.subnav')?.getBoundingClientRect();
+    const covered = sub && sub.top <= head + 1 ? sub.bottom : head;
+    const BLOCK = 'h1,h2,h3,h4,h5,h6,p,li,a,button,summary,figcaption,dt,dd,th,td,label,blockquote';
+    const seen = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, // 머리글·꼬리말·맨 위로 버튼·스크립트는 빼고
+      { acceptNode: n => n.data.trim() && !n.parentElement.closest('body>header, body>footer, .to-top, script, style, dialog') ? 1 : 2 });
+    while (walk.nextNode()) { const p = walk.currentNode.parentElement; seen.add(p.closest(BLOCK) || p); }
+    [...seen].filter(el => ![...seen].some(o => o !== el && o.contains(el)) && !el.closest('.rise, [hidden]'))
+      .map(el => [el, el.getBoundingClientRect()]).filter(([, r]) => r.height && r.top < innerHeight && r.bottom > covered)
+      .sort(([, a], [, b]) => a.top - b.top || a.left - b.left)
+      // 한 줄씩 천천히: 1.1초 동안 50px 올라오고, 다음 글씨는 0.11초 뒤에 이어서(11번째부터는 함께)
+      .forEach(([el], k) => el.animate([{ opacity: 0, transform: 'translateY(50px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 1100, delay: 120 + Math.min(k, 10) * 110, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' }));
+  }
+  root.classList.add('entered');
+}); }
+if (lang !== 'en') document.addEventListener('DOMContentLoaded', enterText); // defer 스크립트라 아직 안 지났다. 다른 스크립트가 본문을 다 그린 뒤에 잰다
+
 if (lang === 'en') {
   document.documentElement.lang = 'en';
   document.documentElement.classList.add('en-wait');
@@ -159,6 +185,7 @@ if (lang === 'en') {
       }
     })).observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
     document.documentElement.classList.remove('en-wait');
+    enterText();
   });
 }
 
@@ -179,8 +206,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventLi
   });
   const hide = (el, first) => {
     const box = el.getBoundingClientRect();
-    // 처음부터 화면에 보이는 카드는 숨겼다 다시 띄우지 않는다(깜빡임 방지). 영상 카드와 메인 분야 바로가기는 첫 화면에서도 띄운다.
-    if (first && box.height && box.top < innerHeight && box.bottom > 0 && !el.matches('.film-card, .fields a')) return;
+    // 처음부터 화면에 보이는 카드는 따로 띄우지 않는다: 하위 페이지는 본문 전체가 떠오르고(style.css page-rise) 겹치면 두 번 뜬다.
+    // 첫 화면(본문 등장 효과 없음)의 영상 카드와 분야 바로가기만 첫 화면에서도 띄운다.
+    if (first && box.height && box.top < innerHeight && box.bottom > 0 && !(document.querySelector('.intro') && el.matches('.film-card, .fields a'))) return;
     el.classList.add('rise'); seen.observe(el);
   };
   document.querySelectorAll(RISE).forEach(el => hide(el, true));
